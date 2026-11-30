@@ -73,7 +73,7 @@ tracing-datadog = "0.6"
 opentelemetry = "0.33"
 opentelemetry-datadog = "0.9"
 tracing-opentelemetry = "0.34"
-opentelemetry_sdk = { version = "0.21", features = ["rt-tokio"] }
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio"] }
 
 # ---------------------------------------------------------------------------
 # Profiles — M-series optimized
