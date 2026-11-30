@@ -60,7 +60,7 @@ reqwest = { version = "0.13", default-features = false, features = ["json", "rus
 rustls = { version = "0.23.27", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12", "logging"] }
 ahash = { version = "0.8", features = ["serde"] }
 mimalloc = "0.1"
-notify = { version = "7", default-features = false, features = ["macos_fsevent"] }
+notify = { version = "9", default-features = false, features = ["macos_fsevent"] }
 crossbeam-channel = "0.5"
 # Local repo reads only (status/diff/branches/revwalk/worktrees), with no remote
 # transport, so drop the default `https`/`ssh` features. Those pull in openssl-sys
