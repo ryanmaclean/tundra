@@ -2,7 +2,7 @@ use at_time::Timestamp;
 use tauri::State;
 use uuid::Uuid;
 
-use at_core::config::{Config, CredentialProvider};
+use at_core::config::{Config, ConfigError, CredentialProvider};
 use at_core::types::{Agent, Bead, BeadStatus, Lane};
 use at_integrations::github::{issues, pull_requests, sync::IssueSyncEngine};
 use at_integrations::types::{GitHubConfig, GitHubIssue, GitHubPullRequest, IssueState, PrState};
@@ -1145,8 +1145,21 @@ fn merge_json(target: &mut serde_json::Value, patch: &serde_json::Value) {
 /// bridge, agents, integrations, kanban, etc.). If no saved configuration exists,
 /// returns the default configuration.
 #[tauri::command]
-pub fn cmd_get_settings(state: State<'_, AppState>) -> Result<Config, String> {
-    settings_for_edit(&state.daemon.api_state().settings_manager)
+pub async fn cmd_get_settings(state: State<'_, AppState>) -> Result<Config, String> {
+    let manager = at_core::settings::SettingsManager::new(
+        state.daemon.api_state().settings_manager.path().clone(),
+    );
+    run_settings_task(move || settings_for_edit(&manager)).await
+}
+
+async fn run_settings_task<T, F>(task: F) -> Result<T, String>
+where
+    T: Send + 'static,
+    F: FnOnce() -> Result<T, String> + Send + 'static,
+{
+    tokio::task::spawn_blocking(task)
+        .await
+        .map_err(|error| format!("settings task failed: {error}"))?
 }
 
 fn settings_for_edit(manager: &at_core::settings::SettingsManager) -> Result<Config, String> {
@@ -1159,14 +1172,20 @@ fn settings_for_edit(manager: &at_core::settings::SettingsManager) -> Result<Con
 /// All sections of the config must be provided; any omitted sections will be reset to their
 /// default values. Use cmd_patch_settings for partial updates.
 #[tauri::command]
-pub fn cmd_put_settings(state: State<'_, AppState>, config: Config) -> Result<Config, String> {
-    state
-        .daemon
-        .api_state()
-        .settings_manager
-        .save(&config)
-        .map_err(|e| e.to_string())?;
-    Ok(config)
+pub async fn cmd_put_settings(
+    state: State<'_, AppState>,
+    config: Config,
+) -> Result<Config, String> {
+    let manager = at_core::settings::SettingsManager::new(
+        state.daemon.api_state().settings_manager.path().clone(),
+    );
+    run_settings_task(move || {
+        manager
+            .replace(&config)
+            .map_err(|error| error.to_string())?;
+        Ok(config)
+    })
+    .await
 }
 
 /// Partially update the application configuration.
@@ -1175,30 +1194,28 @@ pub fn cmd_put_settings(state: State<'_, AppState>, config: Config) -> Result<Co
 /// the updated result to disk. Only the fields present in the request are updated;
 /// all other fields retain their current values.
 #[tauri::command]
-pub fn cmd_patch_settings(
+pub async fn cmd_patch_settings(
     state: State<'_, AppState>,
     partial: serde_json::Value,
 ) -> Result<Config, String> {
-    patch_settings_for_edit(&state.daemon.api_state().settings_manager, partial)
+    let manager = at_core::settings::SettingsManager::new(
+        state.daemon.api_state().settings_manager.path().clone(),
+    );
+    run_settings_task(move || patch_settings_for_edit(&manager, partial)).await
 }
 
 fn patch_settings_for_edit(
     manager: &at_core::settings::SettingsManager,
     partial: serde_json::Value,
 ) -> Result<Config, String> {
-    let mut current = settings_for_edit(manager)?;
-    let mut current_val =
-        serde_json::to_value(&current).map_err(|e| format!("serialization error: {}", e))?;
-
-    // Merge partial into current
-    merge_json(&mut current_val, &partial);
-
-    current = serde_json::from_value(current_val)
-        .map_err(|e| format!("invalid config after merge: {}", e))?;
-
-    manager.save(&current).map_err(|e| e.to_string())?;
-
-    Ok(current)
+    manager
+        .update(|current| {
+            let mut value = serde_json::to_value(current)
+                .map_err(|error| ConfigError::Io(error.to_string()))?;
+            merge_json(&mut value, &partial);
+            serde_json::from_value(value).map_err(|error| ConfigError::Parse(error.to_string()))
+        })
+        .map_err(|error| error.to_string())
 }
 
 // ---------------------------------------------------------------------------

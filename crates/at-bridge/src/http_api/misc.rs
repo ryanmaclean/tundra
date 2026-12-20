@@ -129,49 +129,23 @@ pub(crate) async fn toggle_direct_mode(
     State(state): State<Arc<ApiState>>,
     Json(req): Json<DirectModeRequest>,
 ) -> impl IntoResponse {
-    // Never merge into defaults when the file on disk is invalid: saving
-    // would overwrite the user's settings.
-    let mut current = match state.settings_manager.load_for_update() {
-        Ok(cfg) => cfg,
-        Err(e) => {
-            return super::settings::settings_error_response(&e, state.settings_manager.path())
-        }
-    };
-    let mut current_val = match serde_json::to_value(&current) {
-        Ok(v) => v,
-        Err(e) => {
-            return (
-                axum::http::StatusCode::INTERNAL_SERVER_ERROR,
-                Json(serde_json::json!({"error": e.to_string()})),
-            );
-        }
-    };
-
-    let patch = serde_json::json!({"agents": {"direct_mode": req.enabled}});
-    super::merge_json(&mut current_val, &patch);
-
-    current = match serde_json::from_value(current_val) {
-        Ok(c) => c,
-        Err(e) => {
-            return (
-                axum::http::StatusCode::BAD_REQUEST,
-                Json(serde_json::json!({"error": e.to_string()})),
-            );
-        }
-    };
-
-    match state.settings_manager.save(&current) {
-        Ok(()) => (
+    let manager = at_core::settings::SettingsManager::new(state.settings_manager.path().clone());
+    let enabled = req.enabled;
+    let updated = super::settings::run_settings_task(move || {
+        manager.update(|mut current| {
+            current.agents.direct_mode = enabled;
+            Ok(current)
+        })
+    })
+    .await;
+    match updated {
+        Ok(_) => (
             axum::http::StatusCode::OK,
-            Json(serde_json::json!({
-                "status": "ok",
-                "direct_mode": req.enabled,
-            })),
+            Json(serde_json::json!({"status": "ok", "direct_mode": req.enabled})),
         ),
-        Err(e) => (
-            axum::http::StatusCode::INTERNAL_SERVER_ERROR,
-            Json(serde_json::json!({"error": e.to_string()})),
-        ),
+        Err(error) => {
+            super::settings::settings_update_error_response(error, state.settings_manager.path())
+        }
     }
 }
 

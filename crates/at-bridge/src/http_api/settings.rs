@@ -2,6 +2,7 @@ use axum::{extract::State, response::IntoResponse, Json};
 use std::sync::Arc;
 
 use at_core::config::{Config, ConfigError};
+use at_core::settings::SettingsUpdateError;
 use axum::http::StatusCode;
 
 use super::merge_json;
@@ -29,6 +30,42 @@ pub(crate) fn settings_error_response(
     )
 }
 
+pub(crate) fn settings_update_error_response(
+    error: SettingsUpdateError,
+    path: &std::path::Path,
+) -> (StatusCode, Json<serde_json::Value>) {
+    match error {
+        SettingsUpdateError::Load(error) => settings_error_response(&error, path),
+        SettingsUpdateError::Edit(error) => (
+            if matches!(&error, ConfigError::Io(_)) {
+                StatusCode::INTERNAL_SERVER_ERROR
+            } else {
+                StatusCode::BAD_REQUEST
+            },
+            Json(serde_json::json!({"error": error.to_string()})),
+        ),
+        SettingsUpdateError::Save(error) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::json!({"error": error.to_string()})),
+        ),
+        SettingsUpdateError::Busy => (
+            StatusCode::SERVICE_UNAVAILABLE,
+            Json(serde_json::json!({"error": "settings are busy; retry the update"})),
+        ),
+    }
+}
+
+// Lock contention and atomic filesystem writes must not occupy an async worker.
+pub(crate) async fn run_settings_task<T, F>(task: F) -> Result<T, SettingsUpdateError>
+where
+    T: Send + 'static,
+    F: FnOnce() -> Result<T, SettingsUpdateError> + Send + 'static,
+{
+    tokio::task::spawn_blocking(task).await.map_err(|error| {
+        SettingsUpdateError::Save(ConfigError::Io(format!("settings task failed: {error}")))
+    })?
+}
+
 /// GET /api/settings -- retrieve the current application configuration.
 ///
 /// Returns the full Config object including all sections (general, security, UI,
@@ -38,9 +75,12 @@ pub(crate) fn settings_error_response(
 /// **Response:** 200 OK with Config JSON object; 409 if the settings file
 /// exists but is unparseable or invalid; 500 if it cannot be read.
 pub(crate) async fn get_settings(State(state): State<Arc<ApiState>>) -> impl IntoResponse {
-    match state.settings_manager.load_for_update() {
+    let manager = at_core::settings::SettingsManager::new(state.settings_manager.path().clone());
+    match run_settings_task(move || manager.load_for_update().map_err(SettingsUpdateError::Load))
+        .await
+    {
         Ok(cfg) => (StatusCode::OK, Json(serde_json::json!(cfg))),
-        Err(e) => settings_error_response(&e, state.settings_manager.path()),
+        Err(error) => settings_update_error_response(error, state.settings_manager.path()),
     }
 }
 
@@ -56,24 +96,21 @@ pub(crate) async fn put_settings(
     State(state): State<Arc<ApiState>>,
     Json(cfg): Json<Config>,
 ) -> impl IntoResponse {
-    save_response(&state, &cfg)
+    save_response(&state, cfg).await
 }
 
 /// Validate and persist `cfg`, returning the saved config or an error:
 /// 400 for a config that fails validation, 500 if the write fails.
-fn save_response(state: &ApiState, cfg: &Config) -> (StatusCode, Json<serde_json::Value>) {
-    if let Err(e) = cfg.validate() {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(serde_json::json!({"error": e.to_string()})),
-        );
-    }
-    match state.settings_manager.save(cfg) {
-        Ok(()) => (StatusCode::OK, Json(serde_json::json!(cfg))),
-        Err(e) => (
-            StatusCode::INTERNAL_SERVER_ERROR,
-            Json(serde_json::json!({"error": e.to_string()})),
-        ),
+async fn save_response(state: &ApiState, cfg: Config) -> (StatusCode, Json<serde_json::Value>) {
+    let manager = at_core::settings::SettingsManager::new(state.settings_manager.path().clone());
+    let saved = run_settings_task(move || {
+        manager.replace(&cfg)?;
+        Ok(cfg)
+    })
+    .await;
+    match saved {
+        Ok(config) => (StatusCode::OK, Json(serde_json::json!(config))),
+        Err(error) => settings_update_error_response(error, state.settings_manager.path()),
     }
 }
 
@@ -93,32 +130,18 @@ pub(crate) async fn patch_settings(
     State(state): State<Arc<ApiState>>,
     Json(partial): Json<serde_json::Value>,
 ) -> impl IntoResponse {
-    let mut current = match state.settings_manager.load_for_update() {
-        Ok(cfg) => cfg,
-        Err(e) => return settings_error_response(&e, state.settings_manager.path()),
-    };
-    let mut current_val = match serde_json::to_value(&current) {
-        Ok(v) => v,
-        Err(e) => {
-            return (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(serde_json::json!({"error": e.to_string()})),
-            );
-        }
-    };
-
-    // Merge partial into current
-    merge_json(&mut current_val, &partial);
-
-    current = match serde_json::from_value(current_val) {
-        Ok(c) => c,
-        Err(e) => {
-            return (
-                StatusCode::BAD_REQUEST,
-                Json(serde_json::json!({"error": e.to_string()})),
-            );
-        }
-    };
-
-    save_response(&state, &current)
+    let manager = at_core::settings::SettingsManager::new(state.settings_manager.path().clone());
+    let updated = run_settings_task(move || {
+        manager.update(|current| {
+            let mut value = serde_json::to_value(current)
+                .map_err(|error| ConfigError::Io(error.to_string()))?;
+            merge_json(&mut value, &partial);
+            serde_json::from_value(value).map_err(|error| ConfigError::Parse(error.to_string()))
+        })
+    })
+    .await;
+    match updated {
+        Ok(config) => (StatusCode::OK, Json(serde_json::json!(config))),
+        Err(error) => settings_update_error_response(error, state.settings_manager.path()),
+    }
 }

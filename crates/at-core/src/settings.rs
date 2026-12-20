@@ -2,6 +2,28 @@ use std::path::{Path, PathBuf};
 
 use crate::config::{Config, ConfigError};
 
+/// Distinguishes stored-state failures from a rejected edit or failed persistence.
+#[derive(Debug, thiserror::Error)]
+pub enum SettingsUpdateError {
+    #[error("cannot load settings for update: {0}")]
+    Load(ConfigError),
+    #[error("invalid settings update: {0}")]
+    Edit(ConfigError),
+    #[error("cannot persist settings update: {0}")]
+    Save(ConfigError),
+    #[error("settings are busy; retry the update")]
+    Busy,
+}
+
+impl SettingsUpdateError {
+    fn into_config_error(self) -> ConfigError {
+        match self {
+            Self::Load(error) | Self::Edit(error) | Self::Save(error) => error,
+            Self::Busy => ConfigError::Io("settings are busy; retry the update".into()),
+        }
+    }
+}
+
 /// Manages loading and saving settings to a TOML file on disk.
 pub struct SettingsManager {
     path: PathBuf,
@@ -47,6 +69,18 @@ impl SettingsManager {
         if target.exists() || !legacy.is_file() {
             return false;
         }
+        let target = Self::new(target).write_target();
+        let _lock = match Self::lock_target(&target) {
+            Ok(lock) => lock,
+            Err(error) => {
+                tracing::warn!(%error, "cannot lock settings migration");
+                return false;
+            }
+        };
+        if target.exists() {
+            return false;
+        }
+        let target = target.as_path();
         let result = target
             .parent()
             .map_or(Ok(()), std::fs::create_dir_all)
@@ -126,20 +160,132 @@ impl SettingsManager {
     /// full disk never leaves a truncated settings file. If the settings path
     /// is a symlink, the link's target is replaced and the link is kept.
     pub fn save(&self, config: &Config) -> Result<(), ConfigError> {
+        self.replace(config)
+            .map_err(SettingsUpdateError::into_config_error)
+    }
+
+    /// Replace the configuration while coordinating with transactional editors.
+    pub fn replace(&self, config: &Config) -> Result<(), SettingsUpdateError> {
+        config.validate().map_err(SettingsUpdateError::Edit)?;
+        let target = self.write_target();
+        let _lock = Self::lock_target(&target)?;
+        Self::save_unlocked(&target, config).map_err(SettingsUpdateError::Save)
+    }
+
+    /// Read, edit, validate and persist settings under one cross-process lock.
+    /// The edit must only transform the config; it must not call this manager.
+    pub fn update<F>(&self, edit: F) -> Result<Config, SettingsUpdateError>
+    where
+        F: FnOnce(Config) -> Result<Config, ConfigError>,
+    {
+        let target = self.write_target();
+        let _lock = Self::lock_target(&target)?;
+        let current = Self::new(&target)
+            .load_for_edit()
+            .map_err(SettingsUpdateError::Load)?;
+        let updated = edit(current).map_err(SettingsUpdateError::Edit)?;
+        updated.validate().map_err(SettingsUpdateError::Edit)?;
+        Self::save_unlocked(&target, &updated).map_err(SettingsUpdateError::Save)?;
+        Ok(updated)
+    }
+
+    fn write_target(&self) -> PathBuf {
+        match std::fs::symlink_metadata(&self.path) {
+            Ok(meta) if meta.file_type().is_symlink() => {
+                std::fs::canonicalize(&self.path).unwrap_or_else(|_| self.path.clone())
+            }
+            _ => self.path.clone(),
+        }
+    }
+
+    // This sidecar is persistent: deleting it could split waiting writers
+    // between different inodes while another process still holds the old lock.
+    fn lock_target(target: &Path) -> Result<std::fs::File, SettingsUpdateError> {
+        use std::time::{Duration, Instant};
+        let io_error = |error: std::io::Error| {
+            SettingsUpdateError::Save(ConfigError::Io(format!("settings lock: {error}")))
+        };
+        let directory = target
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        std::fs::create_dir_all(directory).map_err(io_error)?;
+        let name = target.file_name().ok_or_else(|| {
+            SettingsUpdateError::Save(ConfigError::Io("invalid settings path".into()))
+        })?;
+        let mut lock_name = std::ffi::OsString::from(".");
+        lock_name.push(name);
+        lock_name.push(".lock");
+        let path = directory.join(lock_name);
+        let file = match Self::create_temp_file(&path) {
+            Ok(file) => file,
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+                let metadata = std::fs::symlink_metadata(&path).map_err(io_error)?;
+                if !metadata.file_type().is_file() {
+                    return Err(SettingsUpdateError::Save(ConfigError::Io(
+                        "settings lock is not a regular file".into(),
+                    )));
+                }
+                let mut options = std::fs::OpenOptions::new();
+                options.read(true).write(true);
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::OpenOptionsExt;
+                    options.custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC);
+                }
+                options.open(&path).map_err(io_error)?
+            }
+            Err(error) => return Err(io_error(error)),
+        };
+        let validate_identity = || -> Result<(), SettingsUpdateError> {
+            let actual = file.metadata().map_err(io_error)?;
+            let named = std::fs::symlink_metadata(&path).map_err(io_error)?;
+            if !actual.is_file() || !named.file_type().is_file() {
+                return Err(SettingsUpdateError::Save(ConfigError::Io(
+                    "settings lock changed type".into(),
+                )));
+            }
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::{MetadataExt, PermissionsExt};
+                // SAFETY: getuid has no preconditions or pointers.
+                let uid = unsafe { libc::getuid() };
+                if actual.dev() != named.dev()
+                    || actual.ino() != named.ino()
+                    || actual.nlink() != 1
+                    || actual.uid() != uid
+                    || actual.permissions().mode() & 0o077 != 0
+                {
+                    return Err(SettingsUpdateError::Save(ConfigError::Io(
+                        "settings lock custody differs".into(),
+                    )));
+                }
+            }
+            Ok(())
+        };
+        validate_identity()?;
+        let deadline = Instant::now() + Duration::from_secs(2);
+        loop {
+            match file.try_lock() {
+                Ok(()) => break,
+                Err(std::fs::TryLockError::WouldBlock) if Instant::now() < deadline => {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                Err(std::fs::TryLockError::WouldBlock) => return Err(SettingsUpdateError::Busy),
+                Err(std::fs::TryLockError::Error(error)) => return Err(io_error(error)),
+            }
+        }
+        validate_identity()?;
+        Ok(file)
+    }
+
+    fn save_unlocked(target: &Path, config: &Config) -> Result<(), ConfigError> {
         use std::io::Write as _;
 
         config.validate()?;
         let text = config.to_toml()?;
         let io_err = |what: &str, e: std::io::Error| ConfigError::Io(format!("{what}: {e}"));
 
-        // Write through a symlink (e.g. dotfile-managed settings) instead of
-        // replacing the link itself.
-        let target = match std::fs::symlink_metadata(&self.path) {
-            Ok(meta) if meta.file_type().is_symlink() => {
-                std::fs::canonicalize(&self.path).unwrap_or_else(|_| self.path.clone())
-            }
-            _ => self.path.clone(),
-        };
         let dir = target
             .parent()
             .filter(|p| !p.as_os_str().is_empty())
@@ -202,7 +348,7 @@ impl SettingsManager {
     /// file is missing, unreadable or invalid.
     ///
     /// For **read-only** callers only: never merge into and `save()` the
-    /// result (use [`load_for_update`](Self::load_for_update)), or an invalid
+    /// result (use [`update`](Self::update) for edits), or an invalid
     /// file would be replaced with defaults. A present-but-invalid file is
     /// logged as a warning.
     pub fn load_or_default(&self) -> Config {
@@ -502,7 +648,15 @@ project_name = "partial"
             .unwrap()
             .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
             .collect();
-        assert_eq!(names, vec!["settings.toml".to_string()]);
+        let mut names = names;
+        names.sort();
+        assert_eq!(
+            names,
+            vec![
+                ".settings.toml.lock".to_string(),
+                "settings.toml".to_string()
+            ]
+        );
         let _ = fs::remove_dir_all(path.parent().unwrap());
     }
 
@@ -566,5 +720,181 @@ project_name = "partial"
             0o600
         );
         let _ = fs::remove_dir_all(dir);
+    }
+    #[test]
+    fn transactional_updates_from_independent_managers_preserve_fields() {
+        use std::sync::{Arc, Barrier};
+        let path = tmp_settings_path();
+        SettingsManager::new(&path)
+            .save(&Config::default())
+            .unwrap();
+        let barrier = Arc::new(Barrier::new(2));
+        let workers: Vec<_> = (0..2)
+            .map(|side| {
+                let path = path.clone();
+                let barrier = barrier.clone();
+                std::thread::spawn(move || {
+                    let manager = SettingsManager::new(path);
+                    barrier.wait();
+                    for step in 0..16 {
+                        manager
+                            .update(|mut config| {
+                                if side == 0 {
+                                    config.general.project_name = format!("left-{step}");
+                                } else {
+                                    config.display.theme = format!("right-{step}");
+                                }
+                                std::thread::sleep(std::time::Duration::from_millis(1));
+                                Ok(config)
+                            })
+                            .unwrap();
+                    }
+                })
+            })
+            .collect();
+        for worker in workers {
+            worker.join().unwrap();
+        }
+        let reopened = SettingsManager::new(&path).load().unwrap();
+        assert_eq!(reopened.general.project_name, "left-15");
+        assert_eq!(reopened.display.theme, "right-15");
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn transactional_updates_from_independent_processes_preserve_all_increments() {
+        const CHILD_PATH: &str = "AT_SETTINGS_PROCESS_TEST_PATH";
+        if let Some(path) = std::env::var_os(CHILD_PATH) {
+            let manager = SettingsManager::new(PathBuf::from(path));
+            for _ in 0..16 {
+                manager
+                    .update(|mut config| {
+                        let value = config
+                            .general
+                            .project_name
+                            .parse::<usize>()
+                            .map_err(|error| ConfigError::Parse(error.to_string()))?;
+                        config.general.project_name = (value + 1).to_string();
+                        Ok(config)
+                    })
+                    .unwrap();
+            }
+            return;
+        }
+        let path = tmp_settings_path();
+        let mut config = Config::default();
+        config.general.project_name = "0".into();
+        SettingsManager::new(&path).save(&config).unwrap();
+        let binary = std::env::current_exe().unwrap();
+        let mut children = Vec::new();
+        for _ in 0..2 {
+            children.push(std::process::Command::new(&binary)
+                .args(["--exact", "settings::tests::transactional_updates_from_independent_processes_preserve_all_increments", "--nocapture"])
+                .env(CHILD_PATH, &path)
+                .stdout(std::process::Stdio::piped())
+                .stderr(std::process::Stdio::piped())
+                .spawn().unwrap());
+        }
+        let outputs: Vec<_> = children
+            .into_iter()
+            .map(|child| child.wait_with_output())
+            .collect();
+        for output in outputs {
+            let output = output.unwrap();
+            assert!(
+                output.status.success(),
+                "child failed: stdout={} stderr={}",
+                String::from_utf8_lossy(&output.stdout),
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+        let reopened = SettingsManager::new(&path).load().unwrap();
+        assert_eq!(reopened.general.project_name, "32");
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn transactional_update_errors_preserve_the_stored_bytes() {
+        let path = tmp_settings_path();
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let invalid = "[general\nnot toml";
+        fs::write(&path, invalid).unwrap();
+        let manager = SettingsManager::new(&path);
+        assert!(matches!(
+            manager.update(Ok),
+            Err(SettingsUpdateError::Load(_))
+        ));
+        assert_eq!(fs::read_to_string(&path).unwrap(), invalid);
+        manager.save(&Config::default()).unwrap();
+        let before = fs::read(&path).unwrap();
+        assert!(matches!(
+            manager.update(|mut config| {
+                config.kanban.planning_poker.default_deck = "fib".into();
+                Ok(config)
+            }),
+            Err(SettingsUpdateError::Edit(ConfigError::Validation(_)))
+        ));
+        assert_eq!(fs::read(&path).unwrap(), before);
+        assert!(matches!(
+            manager.update(|_| Err(ConfigError::Parse("rejected edit".into()))),
+            Err(SettingsUpdateError::Edit(ConfigError::Parse(_)))
+        ));
+        assert_eq!(fs::read(&path).unwrap(), before);
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn transactional_update_reports_busy_without_writing_and_recovers() {
+        let path = tmp_settings_path();
+        let manager = SettingsManager::new(&path);
+        manager.save(&Config::default()).unwrap();
+        let before = fs::read(&path).unwrap();
+        let held = SettingsManager::lock_target(&manager.write_target()).unwrap();
+        assert!(matches!(manager.update(Ok), Err(SettingsUpdateError::Busy)));
+        assert_eq!(fs::read(&path).unwrap(), before);
+        drop(held);
+        manager
+            .update(|mut config| {
+                config.general.project_name = "after-busy".into();
+                Ok(config)
+            })
+            .unwrap();
+        assert_eq!(manager.load().unwrap().general.project_name, "after-busy");
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn transactional_lock_is_private_and_rejects_symlink_and_hardlink_aliases() {
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+        let path = tmp_settings_path();
+        let manager = SettingsManager::new(&path);
+        manager.save(&Config::default()).unwrap();
+        let lock = path.parent().unwrap().join(".settings.toml.lock");
+        let metadata = fs::symlink_metadata(&lock).unwrap();
+        assert!(metadata.file_type().is_file());
+        assert_eq!(metadata.permissions().mode() & 0o077, 0);
+        assert_eq!(metadata.nlink(), 1);
+        let stored = fs::read(&path).unwrap();
+        let other = path.parent().unwrap().join("unrelated");
+        fs::write(&other, b"unchanged").unwrap();
+        fs::set_permissions(&other, fs::Permissions::from_mode(0o600)).unwrap();
+        fs::remove_file(&lock).unwrap();
+        std::os::unix::fs::symlink(&other, &lock).unwrap();
+        assert!(matches!(
+            manager.update(Ok),
+            Err(SettingsUpdateError::Save(_))
+        ));
+        assert_eq!(fs::read(&path).unwrap(), stored);
+        assert_eq!(fs::read(&other).unwrap(), b"unchanged");
+        fs::remove_file(&lock).unwrap();
+        fs::hard_link(&other, &lock).unwrap();
+        assert!(matches!(
+            manager.update(Ok),
+            Err(SettingsUpdateError::Save(_))
+        ));
+        assert_eq!(fs::read(&path).unwrap(), stored);
+        assert_eq!(fs::read(&other).unwrap(), b"unchanged");
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 }
