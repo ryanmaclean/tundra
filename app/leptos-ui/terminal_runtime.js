@@ -50,7 +50,7 @@
       cursorStyle: options.cursorStyle ?? "block",
       fontFamily:
         options.fontFamily ??
-        '"Iosevka Term","JetBrains Mono","SF Mono","Menlo",monospace',
+        'ui-monospace,"SF Mono","Menlo","Consolas",monospace',
       fontSize: options.fontSize ?? 12,
       lineHeight: options.lineHeight ?? 1.02,
       letterSpacing: options.letterSpacing ?? 0.15,

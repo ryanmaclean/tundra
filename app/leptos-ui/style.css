@@ -1,51 +1,3 @@
-/* =========================================================================
-   Self-hosted fonts — Inter + JetBrains Mono
-   ========================================================================= */
-
-@font-face {
-  font-family: 'Inter';
-  src: url('fonts/inter-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('fonts/inter-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('fonts/inter-600.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('fonts/inter-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('fonts/jetbrains-mono-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('fonts/jetbrains-mono-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* auto-tundra :: Modern Design System
    Inspired by Linear, Raycast, and sophisticated dark themes */
 
@@ -85,8 +37,8 @@
     --accent-magenta: #ec4899;
 
     /* ── Typography System ── */
-    --font-family-sans: 'Inter', 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-family-mono: 'JetBrains Mono', 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+    --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --font-family-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     
     /* Type scale */
     --text-xs: 0.75rem;     /* var(--space-3) */
@@ -189,7 +141,7 @@
 body {
     background: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-family-sans);
     font-size: 14px;
     margin: 0;
     padding: 0;
@@ -211,12 +163,12 @@ body {
 /* macOS Tahoe: prefer SF Pro system font in native Tauri app */
 @supports (-webkit-backdrop-filter: blur(1px)) {
     body {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
     }
 }
 
 code, pre, kbd, .config-block {
-    font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* ── Skip Link (Accessibility) ── */
@@ -861,7 +813,7 @@ html[data-native-shell="1"] .sidebar-header {
     color: var(--text-inverse);
     font-size: 10px;
     font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .refresh-btn {
@@ -1916,7 +1868,7 @@ kbd {
     font-size: 9px;
     font-weight: 600;
     border-radius: var(--radius-lg);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     letter-spacing: 0.2px;
     white-space: nowrap;
 }
@@ -1962,7 +1914,7 @@ kbd {
     font-size: 9px;
     font-weight: 700;
     border-radius: 50%;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--text-inverse);
 }
 .agent-badge.color-0 { background: #7c3aed; color: var(--text-inverse); }
@@ -2026,7 +1978,7 @@ kbd {
     font-size: 9px;
     font-weight: 700;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     transition: background var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
 }
 
@@ -2068,7 +2020,7 @@ kbd {
 }
 
 .bead-phase-pct {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
     font-weight: 600;
     color: var(--text-muted);
@@ -2266,7 +2218,7 @@ kbd {
 .bead-card-timestamp {
     font-size: 10px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* ── Kanban Empty Column State ── */
@@ -2399,7 +2351,7 @@ kbd {
     top: -14px;
     font-size: 9px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* ── Three-dot Menu ── */
@@ -2514,7 +2466,7 @@ kbd {
 .agent-card .agent-model {
     color: var(--accent-cyan);
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .agent-card .agent-status {
@@ -2619,7 +2571,7 @@ kbd {
 .activity-item .timestamp {
     color: var(--text-muted);
     margin-right: var(--space-2);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
 }
 
@@ -2704,7 +2656,7 @@ kbd {
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     padding: 2px var(--space-2);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--accent-purple);
 }
@@ -2797,7 +2749,7 @@ kbd {
     border-radius: var(--radius-md);
     padding: 0px 5px;
     font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--text-secondary);
 }
 
@@ -2870,7 +2822,7 @@ kbd {
     background: transparent;
     color: #00cc00;
     border: none;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 10px;
     letter-spacing: 0.05em;
     padding: 0 2px;
@@ -2919,7 +2871,7 @@ kbd {
 /* ── File/Code styling ── */
 
 code.file-path, code.branch-name {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--accent-cyan);
     background: rgba(6, 182, 212, 0.08);
@@ -2934,13 +2886,13 @@ code.file-path, code.branch-name {
 
 .timestamp-cell {
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
 }
 
 .issue-number, .pr-number {
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-weight: 600;
 }
 
@@ -3208,7 +3160,7 @@ code.file-path, code.branch-name {
     font-weight: 600;
     font-size: 14px;
     color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .session-details {
@@ -3295,7 +3247,7 @@ code.file-path, code.branch-name {
 .bead-timestamp {
     font-size: 10px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* Bead status border accents */
@@ -4099,7 +4051,7 @@ code.file-path, code.branch-name {
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: var(--radius-md);
     color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 13px;
     text-align: center;
     outline: none;
@@ -4822,7 +4774,7 @@ code.file-path, code.branch-name {
 }
 
 .wizard-file-path {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--accent-cyan);
 }
@@ -4982,7 +4934,7 @@ code.file-path, code.branch-name {
     padding: 3px var(--space-3);
     border-radius: var(--radius-md);
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-weight: 500;
     background: rgba(107, 90, 133, 0.2);
     color: var(--text-secondary);
@@ -5316,7 +5268,7 @@ code.file-path, code.branch-name {
 .td-build-stat-num {
     font-size: 14px;
     font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--text-primary);
 }
 
@@ -5342,7 +5294,7 @@ code.file-path, code.branch-name {
 
 .td-build-branch-label {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--accent-cyan);
     padding: 2px var(--space-2);
     background: rgba(6, 182, 212, 0.1);
@@ -5365,7 +5317,7 @@ code.file-path, code.branch-name {
 }
 
 .td-build-path-value {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--text-secondary);
 }
 
@@ -5802,7 +5754,7 @@ code.file-path, code.branch-name {
 }
 
 .task-detail-id {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
     color: var(--text-muted);
     margin-top: 6px;
@@ -5943,7 +5895,7 @@ code.file-path, code.branch-name {
 
 .log-time {
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 10px;
     flex-shrink: 0;
 }
@@ -6225,7 +6177,7 @@ code.file-path, code.branch-name {
 
 .stack-branch-tag {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--accent-cyan);
     background: rgba(6, 182, 212, 0.08);
     padding: 2px var(--space-2);
@@ -7191,7 +7143,7 @@ code.file-path, code.branch-name {
     border-radius: var(--radius-lg);
     overflow: hidden;
     position: relative;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-family: var(--font-family-mono);
     border: 1px solid rgba(255, 255, 255, 0.06);
     min-height: 0;
 }
@@ -7227,7 +7179,7 @@ code.file-path, code.branch-name {
     font-weight: 600;
     color: var(--text-primary);
     flex: 1;
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .terminal-status-connected {
@@ -7416,7 +7368,7 @@ code.file-path, code.branch-name {
 }
 
 .terminal-prompt {
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
     font-size: 13px;
     color: var(--accent-green);
     margin-right: 6px;
@@ -7429,7 +7381,7 @@ code.file-path, code.branch-name {
     background: transparent;
     border: none;
     color: var(--text-primary);
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
     font-size: 13px;
     outline: none;
     padding: var(--space-1) 0;
@@ -7593,7 +7545,7 @@ code.file-path, code.branch-name {
 .agent-terminal-pre {
     margin: 0;
     padding: var(--space-2) var(--space-3);
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     line-height: 1.5;
     color: var(--accent-green, #22c55e);
@@ -7841,7 +7793,7 @@ code.file-path, code.branch-name {
 
 .project-path {
     color: var(--accent-magenta);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 13px;
 }
 
@@ -8170,13 +8122,13 @@ code.file-path, code.branch-name {
     font-size: 14px;
     font-weight: 600;
     color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .worktree-bead-link {
     font-size: var(--space-3);
     color: var(--accent-cyan);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     cursor: pointer;
     transition: color var(--transition-fast);
 }
@@ -8218,7 +8170,7 @@ code.file-path, code.branch-name {
     margin-bottom: var(--space-3);
     border-radius: var(--radius-md);
     background: rgba(0, 0, 0, 0.22);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
 }
 
@@ -8299,7 +8251,7 @@ code.file-path, code.branch-name {
     margin-top: var(--space-2);
     font-size: 11px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -8501,7 +8453,7 @@ code.file-path, code.branch-name {
 .repo-name {
     font-size: var(--space-3);
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     background: rgba(124, 58, 237, 0.08);
     padding: 2px var(--space-2);
     border-radius: var(--radius-base);
@@ -8761,7 +8713,7 @@ code.file-path, code.branch-name {
 }
 
 .changelog-task-check {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--text-muted);
     flex-shrink: 0;
@@ -8852,7 +8804,7 @@ code.file-path, code.branch-name {
 }
 
 .changelog-change-icon {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     font-weight: 700;
     width: var(--space-5);
@@ -8958,7 +8910,7 @@ code.file-path, code.branch-name {
 }
 
 .changelog-version-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 13px;
     font-weight: 700;
     color: var(--accent-purple);
@@ -9171,7 +9123,7 @@ code.file-path, code.branch-name {
     bottom: var(--space-2);
     left: var(--space-2);
     color: #00ff00;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 0.7em;
     text-shadow: 0 0 5px rgba(0,255,0,0.5);
 }
@@ -9454,11 +9406,11 @@ code.file-path, code.branch-name {
     border: 1px solid rgba(6, 182, 212, 0.28);
     background: rgba(6, 182, 212, 0.1);
     color: var(--accent-cyan);
-    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .settings-inline-code {
-    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
     color: var(--accent-cyan);
     background: rgba(6, 182, 212, 0.08);
@@ -9540,7 +9492,7 @@ code.file-path, code.branch-name {
     border: 1px solid rgba(124, 58, 237, 0.35);
     background: rgba(124, 58, 237, 0.12);
     color: var(--accent-purple);
-    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* Empty state */
@@ -9607,7 +9559,7 @@ code.file-path, code.branch-name {
     font-size: 20px;
     font-weight: 700;
     color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .settings-version-status {
@@ -9661,7 +9613,7 @@ code.file-path, code.branch-name {
     font-size: var(--space-3);
     font-weight: 500;
     color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .settings-model-size {
@@ -9726,7 +9678,7 @@ code.file-path, code.branch-name {
     font-size: 11px;
     color: var(--accent-green);
     margin-top: var(--space-1);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* ── GitHub Issues Page ──────────────────────────────────── */
@@ -9914,7 +9866,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .issue-number {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--text-muted);
     flex-shrink: 0;
@@ -10182,7 +10134,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .pr-number {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--text-muted);
     flex-shrink: 0;
@@ -11048,7 +11000,7 @@ button.toggle-switch.active .toggle-knob {
 
 .onboarding-check-icon {
     font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 /* Form sections */
@@ -11331,7 +11283,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .subtask-check {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
     color: var(--accent-green);
 }
@@ -11387,7 +11339,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .code-file-indicator {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 10px;
     font-weight: 700;
     width: 18px;
@@ -11415,7 +11367,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .code-file-path {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--text-primary);
 }
@@ -11428,7 +11380,7 @@ button.toggle-switch.active .toggle-knob {
 
 .log-time-label {
     font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     color: var(--text-muted);
     min-width: 60px;
 }
@@ -11464,7 +11416,7 @@ button.toggle-switch.active .toggle-knob {
 .badge-id {
     background: rgba(107, 90, 133, 0.2);
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 10px;
 }
 
@@ -11695,7 +11647,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .diff-file-name {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -11710,7 +11662,7 @@ button.toggle-switch.active .toggle-knob {
 
 .diff-content-header {
     padding: var(--space-2) 16px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 11px;
     color: var(--text-muted);
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
@@ -11720,7 +11672,7 @@ button.toggle-switch.active .toggle-knob {
 }
 
 .diff-view {
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     line-height: 1.6;
     margin: 0;
@@ -12974,7 +12926,7 @@ button.toggle-switch.active .toggle-knob {
 
 [data-mode="vt100"] body,
 [data-mode="vt100"] * {
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: var(--font-family-mono) !important;
 }
 
 /* Kill all motion in VT100 */
@@ -13210,7 +13162,7 @@ button.toggle-switch.active .toggle-knob {
   background: transparent;
   border: 1px solid #00cc00;
   color: #00ff00;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-family-mono);
 }
 
 [data-mode="vt100"] .help-modal .close-btn,
@@ -13236,7 +13188,7 @@ button.toggle-switch.active .toggle-knob {
   background: #000;
   border: 1px solid #008800;
   color: #00ff00;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-family-mono);
 }
 
 [data-mode="vt100"] .new-task-modal, .edit-task-modal input:focus,
@@ -14699,7 +14651,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 }
 
 .changelog-change-icon {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     width: var(--space-5);
     text-align: center;
@@ -14822,7 +14774,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 }
 
 .graph-memory-hint code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     background: rgba(124, 58, 237, 0.08);
     padding: 1px var(--space-1);
     border-radius: 3px;
@@ -14869,7 +14821,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 }
 
 .project-path {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--text-secondary);
 }
@@ -15312,7 +15264,7 @@ h2 .gh-icon {
 }
 
 .chat-code-fence {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: var(--space-3);
     color: var(--accent-cyan);
     background: rgba(0, 0, 0, 0.3);
@@ -15489,7 +15441,7 @@ h2 .gh-icon {
     font-size: 11px;
     padding: 2px var(--space-2);
     border-radius: var(--radius-md);
-    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .stack-branch-tag {
@@ -15734,7 +15686,7 @@ h2 .gh-icon {
     padding: 2px var(--space-2);
     border-radius: var(--radius-sm);
     font-size: var(--text-xs);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-weight: 500;
     background: rgba(6, 182, 212, 0.12);
     color: var(--accent-cyan);
@@ -15808,7 +15760,7 @@ h2 .gh-icon {
     border-radius: var(--radius-xl);
     font-size: var(--text-xs);
     font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 .stack-pr-badge-open {
@@ -17107,7 +17059,7 @@ h2 .gh-icon {
 }
 
 .roadmap-project-name {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
     font-size: 20px;
     font-weight: 700;
     color: #e6edf3;
@@ -17986,7 +17938,7 @@ h2 .gh-icon {
 }
 
 [data-mode="vt100"] .settings-tab-btn {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 [data-mode="vt100"] .settings-tab-btn.active {
@@ -18174,7 +18126,7 @@ h2 .gh-icon {
     border-color: rgba(0, 255, 0, 0.35);
     background: rgba(0, 20, 0, 0.3);
     color: #7dff7d;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-family-mono);
 }
 
 [data-mode="vt100"] .state-empty {
@@ -18723,7 +18675,7 @@ h2 .gh-icon {
     border-color: rgba(0, 255, 0, 0.32);
     background: rgba(0, 28, 0, 0.64);
     color: #7dff7d;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-family-mono);
 }
 
 [data-mode="vt100"] .terminal-cmd-btn:hover {
@@ -18742,7 +18694,7 @@ h2 .gh-icon {
     border-color: rgba(0, 255, 0, 0.5);
     background: rgba(0, 0, 0, 0.35);
     color: #9bff9b;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-family-mono);
 }
 
 .runtime-health-pill {
