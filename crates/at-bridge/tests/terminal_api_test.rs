@@ -868,8 +868,7 @@ fn test_registry_register_and_list() {
         cols: 80,
         rows: 24,
         font_size: 14,
-        font_family: "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
-            .to_string(),
+        font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
         line_height: 1.02,
         letter_spacing: 0.15,
         profile: "bundled-card".to_string(),
@@ -903,8 +902,7 @@ fn test_registry_list_active_filters_correctly() {
         cols: 80,
         rows: 24,
         font_size: 14,
-        font_family: "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
-            .to_string(),
+        font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
         line_height: 1.02,
         letter_spacing: 0.15,
         profile: "bundled-card".to_string(),
@@ -921,8 +919,7 @@ fn test_registry_list_active_filters_correctly() {
         cols: 80,
         rows: 24,
         font_size: 14,
-        font_family: "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
-            .to_string(),
+        font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
         line_height: 1.02,
         letter_spacing: 0.15,
         profile: "bundled-card".to_string(),
@@ -939,8 +936,7 @@ fn test_registry_list_active_filters_correctly() {
         cols: 80,
         rows: 24,
         font_size: 14,
-        font_family: "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
-            .to_string(),
+        font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
         line_height: 1.02,
         letter_spacing: 0.15,
         profile: "bundled-card".to_string(),
@@ -970,8 +966,7 @@ fn test_registry_update_status() {
         cols: 80,
         rows: 24,
         font_size: 14,
-        font_family: "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
-            .to_string(),
+        font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
         line_height: 1.02,
         letter_spacing: 0.15,
         profile: "bundled-card".to_string(),

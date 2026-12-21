@@ -466,8 +466,7 @@ pub async fn create_terminal(State(state): State<Arc<ApiState>>) -> impl IntoRes
         cols: 80,
         rows: 24,
         font_size: 12,
-        font_family: "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
-            .to_string(),
+        font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
         line_height: 1.02,
         letter_spacing: 0.15,
         profile: "bundled-card".to_string(),
