@@ -386,7 +386,7 @@ fn build_settings_from_signals(
             auto_restart: false,
         },
         terminal: ApiTerminalSettings {
-            font_family: "JetBrains Mono".to_string(),
+            font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string(),
             font_size: 14,
             cursor_style: "block".to_string(),
         },

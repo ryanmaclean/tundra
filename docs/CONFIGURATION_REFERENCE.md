@@ -1079,7 +1079,7 @@ Terminal emulator font and cursor settings.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `font_family` | String | `"JetBrains Mono"` | Terminal font family |
+| `font_family` | String | `"ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"` | Terminal font family |
 | `font_size` | u8 | `14` | Terminal font size in points |
 | `cursor_style` | String | `"block"` | Cursor style (`block`, `underline`, `bar`) |
 
@@ -1179,7 +1179,7 @@ IDE, terminal, and developer workflow preferences.
 | `preferred_terminal` | String | `"default"` | Preferred terminal emulator |
 | `auto_name_terminals` | bool | `false` | Automatically name terminal sessions |
 | `yolo_mode` | bool | `false` | Enable YOLO mode (skip confirmations - use with caution!) |
-| `terminal_font_family` | String | `"JetBrains Mono, monospace"` | Terminal font family with fallbacks |
+| `terminal_font_family` | String | `"ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"` | Terminal font family with fallbacks |
 | `terminal_font_size` | u16 | `14` | Terminal font size in points |
 | `terminal_cursor_style` | String | `"block"` | Terminal cursor style |
 | `terminal_cursor_blink` | bool | `true` | Enable cursor blinking |
@@ -1501,7 +1501,7 @@ reveal_requires_all_votes = false
 round_duration_seconds = 300
 
 [terminal]
-font_family = "JetBrains Mono"
+font_family = "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
 font_size = 14
 cursor_style = "block"
 
@@ -1527,7 +1527,7 @@ preferred_ide = "vscode"
 preferred_terminal = "default"
 auto_name_terminals = false
 yolo_mode = false
-terminal_font_family = "JetBrains Mono, monospace"
+terminal_font_family = "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
 terminal_font_size = 14
 terminal_cursor_style = "block"
 terminal_cursor_blink = true

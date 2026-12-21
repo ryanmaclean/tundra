@@ -49,7 +49,10 @@ async fn test_get_settings_returns_defaults() {
     assert_eq!(body["general"]["project_name"], "auto-tundra");
     assert_eq!(body["display"]["theme"], "dark");
     assert_eq!(body["display"]["font_size"], 14);
-    assert_eq!(body["terminal"]["font_family"], "JetBrains Mono");
+    assert_eq!(
+        body["terminal"]["font_family"],
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
     assert_eq!(body["terminal"]["cursor_style"], "block");
     assert_eq!(body["security"]["sandbox_mode"], true);
 }
@@ -162,7 +165,7 @@ async fn test_patch_settings_deep_merge() {
     let mut cfg = Config::default();
     cfg.display.theme = "dark".into();
     cfg.display.font_size = 14;
-    cfg.terminal.font_family = "JetBrains Mono".into();
+    cfg.terminal.font_family = "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".into();
     cfg.terminal.font_size = 14;
 
     client
@@ -190,7 +193,10 @@ async fn test_patch_settings_deep_merge() {
     let body: Value = resp.json().await.unwrap();
     assert_eq!(body["display"]["theme"], "neo");
     // Terminal should still have its original values
-    assert_eq!(body["terminal"]["font_family"], "JetBrains Mono");
+    assert_eq!(
+        body["terminal"]["font_family"],
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
     assert_eq!(body["terminal"]["font_size"], 14);
 }
 
@@ -216,7 +222,10 @@ async fn test_patch_settings_partial_update() {
     let body: Value = resp.json().await.unwrap();
     assert_eq!(body["terminal"]["font_size"], 18);
     // Other terminal fields should still be defaults
-    assert_eq!(body["terminal"]["font_family"], "JetBrains Mono");
+    assert_eq!(
+        body["terminal"]["font_family"],
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
     assert_eq!(body["terminal"]["cursor_style"], "block");
 }
 

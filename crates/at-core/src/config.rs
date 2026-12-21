@@ -786,7 +786,7 @@ fn default_ws_liveness_timeout_secs() -> u64 {
 }
 
 fn default_term_font_family() -> String {
-    "JetBrains Mono".into()
+    "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".into()
 }
 fn default_term_font_size() -> u8 {
     14
@@ -975,7 +975,7 @@ fn default_preferred_terminal() -> String {
     "default".into()
 }
 fn default_terminal_font_family() -> String {
-    "JetBrains Mono, monospace".into()
+    "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".into()
 }
 fn default_terminal_font_size() -> u16 {
     14
