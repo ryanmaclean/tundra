@@ -338,6 +338,18 @@ def main [work_dir: string, --cargo-cache: string, --pending: string = ""] {
             }
             if not $remapped {
                 let found = (licence_members $row.name $row.version $members)
+                if ($found | is-empty) and $row.name == 'opentelemetry_sdk' and $row.version == '0.33.1' {
+                    # Apache-2.0 crate whose archive omits the licence file: the repository root LICENSE at the tag
+                    # opentelemetry_sdk-0.33.1, whose commit must equal the crate's own .cargo_vcs_info.json sha1.
+                    let info = (^tar -xOzf $archive $'($prefix).cargo_vcs_info.json' | from json)
+                    if $info.git.sha1 != '372ebbc74d4dba71bb9820732f57f7316b4e7a1e' {
+                        fail $'opentelemetry_sdk 0.33.1 vcs commit moved: ($info.git.sha1)'
+                    }
+                    let file = $'($sel_dir)/LICENSE'
+                    fetch $'https://raw.githubusercontent.com/open-telemetry/opentelemetry-rust/($info.git.sha1)/LICENSE' $file
+                    $texts = [{file: $file, text_sha256: (sha256 $file), source_kind: 'vcs-root', vcs_repo: 'open-telemetry/opentelemetry-rust', vcs_commit: $info.git.sha1, vcs_license_path: 'LICENSE'}]
+                    $stats = ($stats | upsert fresh ($stats.fresh + 1))
+                } else {
                 if ($found | is-empty) {
                     $problems = ($problems | append $'No licence text in crate archive: ($g.id) [($row.license)]')
                     continue
@@ -349,6 +361,7 @@ def main [work_dir: string, --cargo-cache: string, --pending: string = ""] {
                     $texts = ($texts | append {file: $file, text_sha256: (sha256 $file), source_kind: 'crate', crate_member: $m})
                 }
                 $stats = ($stats | upsert fresh ($stats.fresh + 1))
+                }
             }
         }
         $sel_entries = ($sel_entries | append {
