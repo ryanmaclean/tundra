@@ -423,71 +423,46 @@ jobs:
             <(jq -r '.entries[].texts[].file | select(startswith("app/tauri/third-party-licenses/selected/")) | sub("^app/tauri/third-party-licenses/"; "")' "$selected_manifest" | sort -u) \
             <(find "$root" -type f -path '*/third-party-licenses/selected/*' -print | sed 's#^.*/third-party-licenses/##' | sort -u)
           sha256sum "$bill" "${installed_bills[0]}" > "$RUNNER_TEMP/selected-bill-sha256.txt"
-      - name: Verify Inter source, generated UI, and installed OFL notice
-        id: verify_inter_ui
+      - name: Verify no bundled fonts or OFL notices
+        id: verify_no_fonts
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = '${{ github.event.pull_request.head.sha }}'
-          test "$(git hash-object app/leptos-ui/style.css)" = '71fe560a6ab8fb51a1e462f05b649f7c81e4a80b'
+          test "$(git hash-object app/leptos-ui/style.css)" = '541f5a616a47a51960027f8e74ad3af1ca075ce6'
           jq -e '.build.frontendDist == "../leptos-ui/dist" and (.bundle.resources | index("third-party-licenses/") != null)' app/tauri/tauri.conf.json
-          declare -A font_hashes=(
-            [400]=b6f9db9e45be20f3c1312c97fbee7ec36b7d8280f8caa4d53c9ba0408cc9997a
-            [500]=8458f8afa67b5691c1fcbe51607a2dafb53a9839e48131c608a186b65415d96d
-            [600]=8e52a861dc26ff4608c50bd7ff89b65d0d6216a2afe7b47ce5d84544811ca400
-            [700]=220976705fbec109f43c5cfdceca639e99ace7e51f3eb67292b105d3575eb39b
-          )
           dist=app/leptos-ui/dist
+          root="$RUNNER_TEMP/tundra-deb-root"
           test -s "$dist/index.html"
-          dist_hashes="$RUNNER_TEMP/inter-dist-sha256.tsv"
-          : > "$dist_hashes"
-          while IFS= read -r -d '' file; do
-            digest="$(sha256sum "$file")"
-            printf '%s\t%s\n' "${digest%% *}" "$file" >> "$dist_hashes"
-          done < <(find "$dist" -type f -print0)
+          test -d "$root"
+          font_pattern='\.(woff2?|ttf|otf|ttc|eot)$'
+          test ! -e app/leptos-ui/fonts
+          tracked_fonts="$(git ls-files | grep -iE "$font_pattern" || true)"
+          test -z "$tracked_fonts"
+          built_fonts="$(find "$dist" "$root" -type f -print | grep -iE "$font_pattern" || true)"
+          test -z "$built_fonts"
+          test ! -e "$dist/fonts"
+          # No stylesheet, source or generated, may declare a web font.
           mapfile -d '' css_files < <(find "$dist" -type f -name '*.css' -print0)
           test "${#css_files[@]}" -ge 1
-          receipt="$RUNNER_TEMP/inter-dist-source-proof.tsv"
-          : > "$receipt"
-          for weight in 400 500 600 700; do
-            source="app/leptos-ui/fonts/inter-${weight}.woff2"
-            expected="${font_hashes[$weight]}"
-            printf '%s  %s\n' "$expected" "$source" | sha256sum --check --status
-            mapfile -t matches < <(awk -F '\t' -v h="$expected" '$1 == h {print $2}' "$dist_hashes")
-            test "${#matches[@]}" -eq 1
-            generated="${matches[0]}"
-            test "$generated" != "$source"
-            test -s "$generated"
-            basename="${generated##*/}"
-            css_ref=0
-            for css in "${css_files[@]}"; do
-              if grep -aFq -- "$basename" "$css"; then
-                css_ref=1
-              fi
-            done
-            test "$css_ref" -eq 1
-            printf '%s\t%s\t%s\t%s\n' "$weight" "$source" "$expected" "${generated#"$dist"/}" >> "$receipt"
-          done
-          test "$(wc -l < "$receipt")" -eq 4
-          source_notice=app/tauri/third-party-licenses/ui/Inter-OFL-1.1.txt
-          expected_notice=262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a
-          printf '%s  %s\n' "$expected_notice" "$source_notice" | sha256sum --check --status
-          root="$RUNNER_TEMP/tundra-deb-root"
-          test -d "$root"
-          mapfile -d '' installed_notices < <(find "$root" -type f -path '*/third-party-licenses/ui/Inter-OFL-1.1.txt' -print0)
-          test "${#installed_notices[@]}" -eq 1
-          printf '%s  %s\n' "$expected_notice" "${installed_notices[0]}" | sha256sum --check --status
-          cmp "$source_notice" "${installed_notices[0]}"
+          test -z "$(grep -lIiF '@font-face' app/leptos-ui/style.css "${css_files[@]}" || true)"
+          # No OFL notice text or file may remain in the source tree or the installed package.
+          ofl_files="$(git ls-files | grep -E '(^|[/_.-])OFL([_.-]|$)|[Oo]pen-?[Ff]ont' || true)"
+          test -z "$ofl_files"
+          installed_ofl="$(find "$root" -type f -print | grep -E '(^|[/_.-])OFL([_.-]|$)|[Oo]pen-?[Ff]ont' || true)"
+          test -z "$installed_ofl"
+          ofl_text="$(grep -rlIiE 'SIL Open Font License|OFL-1\.1' app/tauri/third-party-licenses app/leptos-ui/style.css app/leptos-ui/index.html scripts docs "$root" || true)"
+          test -z "$ofl_text"
           mapfile -d '' installed_bins < <(find "$root" -type f -name auto-tundra -print0)
           test "${#installed_bins[@]}" -eq 1
           cmp "$RUNNER_TEMP/expected-bundle-auto-tundra" "${installed_bins[0]}"
           shopt -s nullglob
           debs=(target/release/bundle/deb/*.deb)
           test "${#debs[@]}" -eq 1
-          printf 'head_sha=%s\nprofile=%s\nsource_notice_sha256=%s\ninstalled_notice=%s\n' \
-            '${{ github.event.pull_request.head.sha }}' '${{ matrix.profile }}' "$expected_notice" "${installed_notices[0]#"$root"/}" \
-            > "$RUNNER_TEMP/inter-installed-notice.txt"
-          sha256sum "${installed_bins[0]}" "${debs[0]}" >> "$RUNNER_TEMP/inter-installed-notice.txt"
+          printf 'head_sha=%s\nprofile=%s\nbundled_font_files=0\nofl_notices=0\n' \
+            '${{ github.event.pull_request.head.sha }}' '${{ matrix.profile }}' \
+            > "$RUNNER_TEMP/no-fonts-proof.txt"
+          sha256sum "${installed_bins[0]}" "${debs[0]}" >> "$RUNNER_TEMP/no-fonts-proof.txt"
       - name: Verify copied UI sources and installed legal notices
         id: verify_other_ui_notices
         shell: bash
@@ -498,20 +473,17 @@ jobs:
           # Constants below bind this review to exact source/legal bytes, not to
           # editable expectations read from the manifest itself. A later source
           # change must receive a new provenance review and updated pins.
-          printf '%s  %s\n' '5e8e8fd6643a1d266d0abc6bc0db20ea6361c247b315da286ffe8a7318293a48' "$manifest" | sha256sum --check --status
+          printf '%s  %s\n' '7da269d35386f89934870a0aa5db5162fe49e86472269c2b13be174d227f0f47' "$manifest" | sha256sum --check --status
           diff -u \
             <(printf '%s\n' \
               'app/leptos-ui/vendor/xterm/xterm.js' \
               'app/leptos-ui/vendor/xterm/xterm.css' \
-              'app/leptos-ui/vendor/xterm/addon-fit.js' \
-              'app/leptos-ui/fonts/jetbrains-mono-400.woff2' \
-              'app/leptos-ui/fonts/jetbrains-mono-500.woff2' | sort) \
+              'app/leptos-ui/vendor/xterm/addon-fit.js' | sort) \
             <(jq -r '.verified_copied_inputs[].path' "$manifest" | sort)
           diff -u \
             <(printf '%s\n' \
               'app/tauri/third-party-licenses/ui/Xterm-Core-MIT.txt' \
               'app/tauri/third-party-licenses/ui/Xterm-Fit-MIT.txt' \
-              'app/tauri/third-party-licenses/ui/JetBrains-Mono-OFL-1.1.txt' \
               'app/tauri/third-party-licenses/ui/DuckDB-Wasm-MIT.txt' \
               'app/tauri/third-party-licenses/ui/Apache-Arrow-13-LICENSE.txt' \
               'app/tauri/third-party-licenses/ui/Apache-Arrow-13-NOTICE.txt' \
@@ -524,27 +496,24 @@ jobs:
           printf '%s  %s\n' \
             'b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd' 'app/tauri/third-party-licenses/ui/Xterm-Core-MIT.txt' \
             'e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f' 'app/tauri/third-party-licenses/ui/Xterm-Fit-MIT.txt' \
-            'b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d' 'app/tauri/third-party-licenses/ui/JetBrains-Mono-OFL-1.1.txt' \
             | sha256sum --check --status
           test "$(git hash-object app/leptos-ui/vendor/xterm/xterm.js)" = '7ca75f8e5ec2a0741333130fd63fb9c79d9c2023'
           test "$(git hash-object app/leptos-ui/vendor/xterm/xterm.css)" = 'e97b6439055da076119d8ce42225944623b80e9b'
           test "$(git hash-object app/leptos-ui/vendor/xterm/addon-fit.js)" = '038897193db54dd0f09783d53e602755b93a2eaf'
-          test "$(git hash-object app/leptos-ui/fonts/jetbrains-mono-400.woff2)" = '2ca6ac605954ee884442db8ea1d61093000bcc29'
-          test "$(git hash-object app/leptos-ui/fonts/jetbrains-mono-500.woff2)" = '2ca6ac605954ee884442db8ea1d61093000bcc29'
-          test "$(git hash-object app/leptos-ui/index.html)" = 'e7f71c98b5454a001a38794f51eaa3e895d965b0'
-          printf '%s  %s\n' 'd7fbf126caae42e829fbe68687420ec04d26f9ef996133876b242998f46ce914' 'app/leptos-ui/index.html' | sha256sum --check --status
+          test "$(git hash-object app/leptos-ui/index.html)" = '75246d34e2635ac8b456c3e96ccb227b0495d8a9'
+          printf '%s  %s\n' '3d9d6bf422ca4978d3d181fa32d64988369ea0b0eb9a385d7e18b72bf420d80b' 'app/leptos-ui/index.html' | sha256sum --check --status
           test "$(git hash-object app/leptos-ui/duckdb-bridge.js)" = '8a09585cb23dcca1d8095c0f198989403578d925'
           test ! -e app/leptos-ui/public/js/duckdb.js
           ! grep -Fq 'cdn.jsdelivr.net' app/leptos-ui/duckdb-bridge.js
           jq -e '
             .schema == "tundra-ui-source-notice/v1" and
             .trunk_entrypoint.path == "app/leptos-ui/index.html" and
-            .trunk_entrypoint.git_blob == "e7f71c98b5454a001a38794f51eaa3e895d965b0" and
-            .trunk_entrypoint.sha256 == "d7fbf126caae42e829fbe68687420ec04d26f9ef996133876b242998f46ce914" and
-            (.verified_copied_inputs | length) == 5 and
-            (.legal_texts | length) == 10 and
-            ([.verified_copied_inputs[].path] | unique | length) == 5 and
-            ([.legal_texts[].path] | unique | length) == 10 and
+            .trunk_entrypoint.git_blob == "75246d34e2635ac8b456c3e96ccb227b0495d8a9" and
+            .trunk_entrypoint.sha256 == "3d9d6bf422ca4978d3d181fa32d64988369ea0b0eb9a385d7e18b72bf420d80b" and
+            (.verified_copied_inputs | length) == 3 and
+            (.legal_texts | length) == 9 and
+            ([.verified_copied_inputs[].path] | unique | length) == 3 and
+            ([.legal_texts[].path] | unique | length) == 9 and
             all(.verified_copied_inputs[]; (.git_blob | test("^[0-9a-f]{40}$")) and (.sha256 | test("^[0-9a-f]{64}$"))) and
             all(.legal_texts[]; (.sha256 | test("^[0-9a-f]{64}$")))
           ' "$manifest"
@@ -553,14 +522,14 @@ jobs:
           : > "$source_receipt"
           while IFS=$'\t' read -r source expected_blob expected_sha; do
             case "$source" in
-              app/leptos-ui/vendor/xterm/*|app/leptos-ui/fonts/jetbrains-mono-*.woff2) ;;
+              app/leptos-ui/vendor/xterm/*) ;;
               *) echo "Unexpected copied UI source: $source" >&2; exit 1 ;;
             esac
             test "$(git hash-object "$source")" = "$expected_blob"
             printf '%s  %s\n' "$expected_sha" "$source" | sha256sum --check --status
             printf '%s\t%s\t%s\n' "$source" "$expected_blob" "$expected_sha" >> "$source_receipt"
           done < <(jq -r '.verified_copied_inputs[] | [.path,.git_blob,.sha256] | @tsv' "$manifest")
-          test "$(wc -l < "$source_receipt")" -eq 5
+          test "$(wc -l < "$source_receipt")" -eq 3
           root="$RUNNER_TEMP/tundra-deb-root"
           test -d "$root"
           notice_receipt="$RUNNER_TEMP/ui-installed-notices.tsv"
@@ -578,7 +547,7 @@ jobs:
             cmp "$source" "${matches[0]}"
             printf '%s\t%s\t%s\n' "$relative" "$expected" "${matches[0]#"$root"/}" >> "$notice_receipt"
           done < <(jq -r '.legal_texts[] | [.path,.sha256] | @tsv' "$manifest")
-          test "$(wc -l < "$notice_receipt")" -eq 10
+          test "$(wc -l < "$notice_receipt")" -eq 9
           mapfile -d '' installed_manifests < <(find "$root" -type f -path '*/third-party-licenses/ui/verified-source-manifest.json' -print0)
           test "${#installed_manifests[@]}" -eq 1
           cmp "$manifest" "${installed_manifests[0]}"
@@ -586,26 +555,6 @@ jobs:
           shopt -s nullglob
           debs=(target/release/bundle/deb/*.deb)
           test "${#debs[@]}" -eq 1
-          dist=app/leptos-ui/dist
-          test -s "$dist/index.html"
-          mapfile -d '' css_files < <(find "$dist" -type f -name '*.css' -print0)
-          test "${#css_files[@]}" -ge 1
-          generated="$RUNNER_TEMP/ui-jetbrains-generated.tsv"
-          : > "$generated"
-          while IFS=$'\t' read -r source expected; do
-            mapfile -t hits < <(awk -F '\t' -v hash="$expected" '$1 == hash { print $2 }' "$RUNNER_TEMP/inter-dist-sha256.tsv")
-            test "${#hits[@]}" -ge 1
-            css_ref=0
-            for asset in "${hits[@]}"; do
-              basename="${asset##*/}"
-              for css in "${css_files[@]}"; do
-                if grep -aFq -- "$basename" "$css"; then css_ref=1; fi
-              done
-            done
-            test "$css_ref" -eq 1
-            printf '%s\t%s\t%s\n' "$source" "$expected" "${hits[0]#"$dist"/}" >> "$generated"
-          done < <(jq -r '.verified_copied_inputs[] | select(.path | contains("jetbrains-mono")) | [.path,.sha256] | @tsv' "$manifest")
-          test "$(wc -l < "$generated")" -eq 2
           printf 'head_sha=%s\nprofile=%s\ncoverage=source-and-legal-readback-only\n' \
             '${{ github.event.pull_request.head.sha }}' '${{ matrix.profile }}' > "$RUNNER_TEMP/ui-notice-source.txt"
           sha256sum "$manifest" "${installed_manifests[0]}" "${debs[0]}" >> "$RUNNER_TEMP/ui-notice-source.txt"
@@ -626,19 +575,14 @@ jobs:
           jq -e '
             .schema == "tundra-embedded-assets/v1" and
             .asset_count == (.assets | length) and
-            .asset_count >= 18 and
+            .asset_count == 17 and
             ([.assets[].key] | length) == ([.assets[].key] | unique | length) and
             all(.assets[]; (.dist_sha256 | test("^[0-9a-f]{64}$")) and
               (.embedded_sha256 | test("^[0-9a-f]{64}$")) and .dist_bytes > 0 and .embedded_bytes > 0 and
               (if .key == "index.html" then .transform == "tauri-csp-html"
                else .transform == "identity" and .dist_bytes == .embedded_bytes and .dist_sha256 == .embedded_sha256 end)) and
             ([.assets[].key] | index("index.html") != null and
-              index("fonts/inter-400.woff2") != null and
-              index("fonts/inter-500.woff2") != null and
-              index("fonts/inter-600.woff2") != null and
-              index("fonts/inter-700.woff2") != null and
-              index("fonts/jetbrains-mono-400.woff2") != null and
-              index("fonts/jetbrains-mono-500.woff2") != null and
+              all(.[]; (startswith("fonts/") or test("\\.(woff2?|ttf|otf|ttc|eot)$"; "i")) | not) and
               any(.[]; test("^xterm-[0-9a-f]+\\.js$")) and
               any(.[]; test("^xterm-[0-9a-f]+\\.css$")) and
               any(.[]; test("^addon-fit-[0-9a-f]+\\.js$")) and
@@ -756,7 +700,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Capture unapproved bundle-byte diagnostic after failed verification
-        if: ${{ failure() && (steps.verify_deb_resources.outcome == 'failure' || steps.verify_selected_bill.outcome == 'failure' || steps.verify_inter_ui.outcome == 'failure' || steps.verify_other_ui_notices.outcome == 'failure' || steps.verify_embedded_ui.outcome == 'failure' || steps.verify_duckdb_runtime.outcome == 'failure' || steps.smoke_duckdb.outcome == 'failure') }}
+        if: ${{ failure() && (steps.verify_deb_resources.outcome == 'failure' || steps.verify_selected_bill.outcome == 'failure' || steps.verify_no_fonts.outcome == 'failure' || steps.verify_other_ui_notices.outcome == 'failure' || steps.verify_embedded_ui.outcome == 'failure' || steps.verify_duckdb_runtime.outcome == 'failure' || steps.smoke_duckdb.outcome == 'failure') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -788,7 +732,7 @@ jobs:
           printf 'head_sha=%s\nprofile=%s\nverification=FAILED_UNAPPROVED\n' \
             '${{ github.event.pull_request.head.sha }}' '${{ matrix.profile }}' > "$out/source.txt"
       - name: Upload unapproved bundle-byte diagnostic
-        if: ${{ failure() && (steps.verify_deb_resources.outcome == 'failure' || steps.verify_selected_bill.outcome == 'failure' || steps.verify_inter_ui.outcome == 'failure' || steps.verify_other_ui_notices.outcome == 'failure' || steps.verify_embedded_ui.outcome == 'failure' || steps.verify_duckdb_runtime.outcome == 'failure' || steps.smoke_duckdb.outcome == 'failure') }}
+        if: ${{ failure() && (steps.verify_deb_resources.outcome == 'failure' || steps.verify_selected_bill.outcome == 'failure' || steps.verify_no_fonts.outcome == 'failure' || steps.verify_other_ui_notices.outcome == 'failure' || steps.verify_embedded_ui.outcome == 'failure' || steps.verify_duckdb_runtime.outcome == 'failure' || steps.smoke_duckdb.outcome == 'failure') }}
         uses: actions/upload-artifact@v4
         with:
           name: UNAPPROVED-bundle-byte-diagnostic-${{ matrix.profile }}
@@ -813,12 +757,9 @@ jobs:
             ${{ runner.temp }}/peer-license-inventory.json
             ${{ runner.temp }}/selected-installed-texts.tsv
             ${{ runner.temp }}/selected-bill-sha256.txt
-            ${{ runner.temp }}/inter-dist-sha256.tsv
-            ${{ runner.temp }}/inter-dist-source-proof.tsv
-            ${{ runner.temp }}/inter-installed-notice.txt
+            ${{ runner.temp }}/no-fonts-proof.txt
             ${{ runner.temp }}/ui-copied-source-proof.tsv
             ${{ runner.temp }}/ui-installed-notices.tsv
-            ${{ runner.temp }}/ui-jetbrains-generated.tsv
             ${{ runner.temp }}/ui-notice-source.txt
             ${{ runner.temp }}/embedded-asset-proof.json
             ${{ runner.temp }}/embedded-asset-source.txt

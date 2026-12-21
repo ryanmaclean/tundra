@@ -55,7 +55,7 @@ impl TerminalProfile {
     fn font_family(self) -> &'static str {
         match self {
             TerminalProfile::BundledCard => {
-                "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace"
+                "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
             }
         }
     }
@@ -450,7 +450,7 @@ pub fn TerminalView(
     #[prop(default = 80)] cols: u32,
     #[prop(default = 24)] rows: u32,
     #[prop(default = 12)] font_size: u16,
-    #[prop(default = "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace".to_string())]
+    #[prop(default = "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string())]
     font_family: String,
     #[prop(default = 1.02)] line_height: f32,
     #[prop(default = 0.15)] letter_spacing: f32,

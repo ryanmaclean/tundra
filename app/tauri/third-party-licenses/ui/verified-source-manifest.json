@@ -18,18 +18,6 @@
       "git_blob": "038897193db54dd0f09783d53e602755b93a2eaf",
       "sha256": "bdaefa370b1bfc42ee88d46fe6072400902a4d4b2d45cd93438dda9b23c97089",
       "source_identity": "@xterm/addon-fit@0.9.0 or 0.10.0 package/lib/addon-fit.js"
-    },
-    {
-      "path": "app/leptos-ui/fonts/jetbrains-mono-400.woff2",
-      "git_blob": "2ca6ac605954ee884442db8ea1d61093000bcc29",
-      "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
-      "source_identity": "Google Fonts JetBrains Mono v24 Latin WOFF2 variable delivery"
-    },
-    {
-      "path": "app/leptos-ui/fonts/jetbrains-mono-500.woff2",
-      "git_blob": "2ca6ac605954ee884442db8ea1d61093000bcc29",
-      "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
-      "source_identity": "Google Fonts JetBrains Mono v24 Latin WOFF2 variable delivery"
     }
   ],
   "legal_texts": [
@@ -45,13 +33,6 @@
       "license": "MIT",
       "sha256": "e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f",
       "upstream": "@xterm/addon-fit@0.10.0 package/LICENSE; registry tarball integrity sha512-UFYkDm4HUahf2lnEyHvio51TNGiLK66mqP2JoATy7hRZeXaGMRDr00JiSF7m63vR5WKATF605yEggJKsw0JpMQ==",
-      "scope": "Exact copied source package or font family legal text; no claim of generated frontend custody."
-    },
-    {
-      "path": "app/tauri/third-party-licenses/ui/JetBrains-Mono-OFL-1.1.txt",
-      "license": "OFL-1.1",
-      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
-      "upstream": "JetBrains/JetBrainsMono git tag v2.210 commit 40e4dea999d21eb6d5d84f5d754e087ae332f018 OFL.txt",
       "scope": "Exact copied source package or font family legal text; no claim of generated frontend custody."
     },
     {
@@ -109,8 +90,12 @@
   "source_binding": "Exact copied source Git blobs and SHA-256s; no claim that a later PR head equals the review head.",
   "trunk_entrypoint": {
     "path": "app/leptos-ui/index.html",
-    "git_blob": "e7f71c98b5454a001a38794f51eaa3e895d965b0",
-    "sha256": "d7fbf126caae42e829fbe68687420ec04d26f9ef996133876b242998f46ce914",
-    "source_contract": "data-trunk copy-dir fonts and duckdb-runtime; xterm copied inputs; local duckdb-bridge.js remains referenced"
+    "git_blob": "75246d34e2635ac8b456c3e96ccb227b0495d8a9",
+    "sha256": "3d9d6bf422ca4978d3d181fa32d64988369ea0b0eb9a385d7e18b72bf420d80b",
+    "source_contract": "data-trunk copy-dir duckdb-runtime; xterm copied inputs; no copy-dir fonts; local duckdb-bridge.js remains referenced"
+  },
+  "fonts": {
+    "bundled": [],
+    "policy": "No font files are bundled or copied; the UI uses platform system font stacks (system-ui and ui-monospace families)."
   }
 }

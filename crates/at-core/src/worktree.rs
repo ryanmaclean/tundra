@@ -141,7 +141,7 @@ impl WorktreeManager {
         }
 
         let output = Command::new("git")
-            .args(["worktree", "remove", "--force", path])
+            .args(["worktree", "remove", "--force", "--", path])
             .current_dir(project_dir)
             .output()?;
 
