@@ -363,7 +363,10 @@ project_name = "partial"
         assert_eq!(cfg.general.project_name, "partial");
         // All other fields should be defaults
         assert_eq!(cfg.display.theme, "dark");
-        assert_eq!(cfg.terminal.font_family, "JetBrains Mono");
+        assert_eq!(
+            cfg.terminal.font_family,
+            "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+        );
         assert_eq!(cfg.integrations.github_token_env, "GITHUB_TOKEN");
 
         let _ = fs::remove_dir_all(path.parent().unwrap());
@@ -400,7 +403,10 @@ project_name = "partial"
         assert_eq!(cfg.display.theme, "dark");
         assert_eq!(cfg.display.font_size, 14);
         assert!(!cfg.display.compact_mode);
-        assert_eq!(cfg.terminal.font_family, "JetBrains Mono");
+        assert_eq!(
+            cfg.terminal.font_family,
+            "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+        );
         assert_eq!(cfg.terminal.font_size, 14);
         assert_eq!(cfg.terminal.cursor_style, "block");
         assert_eq!(cfg.security.auto_lock_timeout_mins, 15);
