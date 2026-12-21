@@ -31,7 +31,10 @@ fn test_settings_load_or_default() {
     assert_eq!(cfg.general.project_name, "auto-tundra");
     assert_eq!(cfg.display.theme, "dark");
     assert_eq!(cfg.display.font_size, 14);
-    assert_eq!(cfg.terminal.font_family, "JetBrains Mono");
+    assert_eq!(
+        cfg.terminal.font_family,
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
 }
 
 #[test]
@@ -79,7 +82,10 @@ fn test_settings_default_values() {
     assert!(!cfg.display.compact_mode);
 
     // Terminal
-    assert_eq!(cfg.terminal.font_family, "JetBrains Mono");
+    assert_eq!(
+        cfg.terminal.font_family,
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
     assert_eq!(cfg.terminal.font_size, 14);
     assert_eq!(cfg.terminal.cursor_style, "block");
 
@@ -130,7 +136,10 @@ theme = "ocean"
     assert_eq!(cfg.general.log_level, "info");
     assert_eq!(cfg.display.font_size, 14);
     assert!(!cfg.display.compact_mode);
-    assert_eq!(cfg.terminal.font_family, "JetBrains Mono");
+    assert_eq!(
+        cfg.terminal.font_family,
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
     assert_eq!(cfg.terminal.font_size, 14);
     assert_eq!(cfg.terminal.cursor_style, "block");
     assert_eq!(cfg.integrations.github_token_env, "GITHUB_TOKEN");
@@ -511,7 +520,10 @@ fn test_integration_openai_api_key() {
 #[test]
 fn test_terminal_config_font_family() {
     let cfg = Config::default();
-    assert_eq!(cfg.terminal.font_family, "JetBrains Mono");
+    assert_eq!(
+        cfg.terminal.font_family,
+        "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+    );
 
     let mut cfg2 = cfg.clone();
     cfg2.terminal.font_family = "Fira Code".into();

@@ -182,7 +182,8 @@ mod settings_deserialization {
                 auto_restart: true,
             },
             terminal: ApiTerminalSettings {
-                font_family: "JetBrains Mono".to_string(),
+                font_family: "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+                    .to_string(),
                 font_size: 13,
                 cursor_style: "block".to_string(),
             },
@@ -273,7 +274,10 @@ mod settings_deserialization {
         assert_eq!(restored.general.project_name, "auto-tundra");
         assert_eq!(restored.display.theme, "dark");
         assert_eq!(restored.agents.max_concurrent, 5);
-        assert_eq!(restored.terminal.font_family, "JetBrains Mono");
+        assert_eq!(
+            restored.terminal.font_family,
+            "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
+        );
         assert!(restored.security.sandbox);
         assert_eq!(
             restored.integrations.github_owner,

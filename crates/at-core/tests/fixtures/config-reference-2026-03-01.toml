@@ -90,7 +90,7 @@ reveal_requires_all_votes = false
 round_duration_seconds = 300
 
 [terminal]
-font_family = "JetBrains Mono"
+font_family = "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
 font_size = 14
 cursor_style = "block"
 
@@ -116,7 +116,7 @@ preferred_ide = "vscode"
 preferred_terminal = "default"
 auto_name_terminals = false
 yolo_mode = false
-terminal_font_family = "JetBrains Mono, monospace"
+terminal_font_family = "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace"
 terminal_font_size = 14
 terminal_cursor_style = "block"
 terminal_cursor_blink = true
