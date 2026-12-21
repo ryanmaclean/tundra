@@ -43,7 +43,7 @@ fn default_font_size() -> u16 {
     12
 }
 fn default_font_family() -> String {
-    "\"Iosevka Term\",\"JetBrains Mono\",\"SF Mono\",\"Menlo\",monospace".to_string()
+    "ui-monospace,\"SF Mono\",\"Menlo\",\"Consolas\",monospace".to_string()
 }
 fn default_line_height() -> f32 {
     1.02
