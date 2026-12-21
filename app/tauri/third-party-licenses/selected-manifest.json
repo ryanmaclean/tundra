@@ -8005,11 +8005,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rusqlite@0.42.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rusqlite@0.43.0",
       "name": "rusqlite",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "a4edff0039f148731aee2fd80f76dbfeb12d204ab3d1c544838d34e02151049b",
+      "lock_checksum": "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -8019,10 +8019,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/rusqlite-0.42.0/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/rusqlite-0.43.0/LICENSE",
           "text_sha256": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f",
           "source_kind": "crate",
-          "crate_member": "rusqlite-0.42.0/LICENSE"
+          "crate_member": "rusqlite-0.43.0/LICENSE"
         }
       ]
     },
@@ -9935,11 +9935,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tokio-rusqlite@0.9.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tokio-rusqlite@0.10.0",
       "name": "tokio-rusqlite",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "cef2b2b09428079c22bf68cb48170c80b4f8c9c3ae1879aabfc22a94b5eaf2a1",
+      "lock_checksum": "bf2a5f12f89def36f15f2ed88aae9101320b9476766b02a63b3349e05b49e33a",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -9949,10 +9949,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/tokio-rusqlite-0.9.0/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/tokio-rusqlite-0.10.0/LICENSE",
           "text_sha256": "3970ecb00e1ebaa4eeec6819aad0a572a0436b29077e8fade4853143fa776b30",
           "source_kind": "crate",
-          "crate_member": "tokio-rusqlite-0.9.0/LICENSE"
+          "crate_member": "tokio-rusqlite-0.10.0/LICENSE"
         }
       ]
     },
