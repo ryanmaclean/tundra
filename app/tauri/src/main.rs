@@ -558,9 +558,15 @@ fn verify_embedded_assets(context: &tauri::Context, dist: &Path) -> io::Result<(
         rows.push(AssetProofRow {
             key,
             dist_bytes: source.len(),
-            dist_sha256: format!("{:x}", Sha256::digest(&source)),
+            dist_sha256: Sha256::digest(&source)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>(),
             embedded_bytes: actual.len(),
-            embedded_sha256: format!("{:x}", Sha256::digest(actual)),
+            embedded_sha256: Sha256::digest(actual)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>(),
             transform,
         });
     }

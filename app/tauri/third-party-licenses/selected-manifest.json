@@ -37,11 +37,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#ahash@0.8.12",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#ahash@0.8.17",
       "name": "ahash",
-      "version": "0.8.12",
+      "version": "0.8.17",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75",
+      "lock_checksum": "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -51,16 +51,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/ahash-0.8.12/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/ahash-0.8.17/LICENSE-APACHE",
           "text_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
           "source_kind": "crate",
-          "crate_member": "ahash-0.8.12/LICENSE-APACHE"
+          "crate_member": "ahash-0.8.17/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/ahash-0.8.12/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/ahash-0.8.17/LICENSE-MIT",
           "text_sha256": "0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb",
           "source_kind": "crate",
-          "crate_member": "ahash-0.8.12/LICENSE-MIT"
+          "crate_member": "ahash-0.8.17/LICENSE-MIT"
         }
       ]
     },
@@ -221,11 +221,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anpa@0.11.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anpa@0.13.0",
       "name": "anpa",
-      "version": "0.11.0",
+      "version": "0.13.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "d097f1722c2da82295c9e941c0dde75b4bf7a71102580c4ea63f8e5bc2d50c4e",
+      "lock_checksum": "9dba913e2248baf6c398bfd4d19fdf0fe277fe9292514a589964e26918c13ff8",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -235,16 +235,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/anpa-0.11.0/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/anpa-0.13.0/LICENSE-APACHE",
           "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
           "source_kind": "crate",
-          "crate_member": "anpa-0.11.0/LICENSE-APACHE"
+          "crate_member": "anpa-0.13.0/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/anpa-0.11.0/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/anpa-0.13.0/LICENSE-MIT",
           "text_sha256": "b27079626fea2937f11e3af506e8915276d53e38d948421364cc439a9bb22a52",
           "source_kind": "crate",
-          "crate_member": "anpa-0.11.0/LICENSE-MIT"
+          "crate_member": "anpa-0.13.0/LICENSE-MIT"
         }
       ]
     },
@@ -361,11 +361,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.104",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.105",
       "name": "anyhow",
-      "version": "1.0.104",
+      "version": "1.0.105",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470",
+      "lock_checksum": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -375,16 +375,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/anyhow-1.0.104/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/anyhow-1.0.105/LICENSE-APACHE",
           "text_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_kind": "crate",
-          "crate_member": "anyhow-1.0.104/LICENSE-APACHE"
+          "crate_member": "anyhow-1.0.105/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/anyhow-1.0.104/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/anyhow-1.0.105/LICENSE-MIT",
           "text_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_kind": "crate",
-          "crate_member": "anyhow-1.0.104/LICENSE-MIT"
+          "crate_member": "anyhow-1.0.105/LICENSE-MIT"
         }
       ]
     },
@@ -1059,6 +1059,34 @@
       ]
     },
     {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#block-buffer@0.12.1",
+      "name": "block-buffer",
+      "version": "0.12.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "MIT"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/block-buffer-0.12.1/LICENSE-APACHE",
+          "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+          "source_kind": "crate",
+          "crate_member": "block-buffer-0.12.1/LICENSE-APACHE"
+        },
+        {
+          "file": "app/tauri/third-party-licenses/selected/block-buffer-0.12.1/LICENSE-MIT",
+          "text_sha256": "98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01",
+          "source_kind": "crate",
+          "crate_member": "block-buffer-0.12.1/LICENSE-MIT"
+        }
+      ]
+    },
+    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#blocking@1.7.0",
       "name": "blocking",
       "version": "1.7.0",
@@ -1472,11 +1500,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#chrono@0.4.45",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#chrono@0.4.46",
       "name": "chrono",
-      "version": "0.4.45",
+      "version": "0.4.46",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
+      "lock_checksum": "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -1486,19 +1514,19 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/chrono-0.4.45/LICENSE.txt",
+          "file": "app/tauri/third-party-licenses/selected/chrono-0.4.46/LICENSE.txt",
           "text_sha256": "946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831",
           "source_kind": "crate",
-          "crate_member": "chrono-0.4.45/LICENSE.txt"
+          "crate_member": "chrono-0.4.46/LICENSE.txt"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap@4.6.9",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap@4.6.10",
       "name": "clap",
-      "version": "4.6.9",
+      "version": "4.6.10",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c",
+      "lock_checksum": "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -1508,25 +1536,25 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/clap-4.6.9/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/clap-4.6.10/LICENSE-APACHE",
           "text_sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe",
           "source_kind": "crate",
-          "crate_member": "clap-4.6.9/LICENSE-APACHE"
+          "crate_member": "clap-4.6.10/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/clap-4.6.9/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/clap-4.6.10/LICENSE-MIT",
           "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
           "source_kind": "crate",
-          "crate_member": "clap-4.6.9/LICENSE-MIT"
+          "crate_member": "clap-4.6.10/LICENSE-MIT"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap_builder@4.6.7",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap_builder@4.6.10",
       "name": "clap_builder",
-      "version": "4.6.7",
+      "version": "4.6.10",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d",
+      "lock_checksum": "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -1536,16 +1564,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/clap_builder-4.6.7/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/clap_builder-4.6.10/LICENSE-APACHE",
           "text_sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe",
           "source_kind": "crate",
-          "crate_member": "clap_builder-4.6.7/LICENSE-APACHE"
+          "crate_member": "clap_builder-4.6.10/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/clap_builder-4.6.7/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/clap_builder-4.6.10/LICENSE-MIT",
           "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
           "source_kind": "crate",
-          "crate_member": "clap_builder-4.6.7/LICENSE-MIT"
+          "crate_member": "clap_builder-4.6.10/LICENSE-MIT"
         }
       ]
     },
@@ -1726,6 +1754,34 @@
       ]
     },
     {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#const-oid@0.10.3",
+      "name": "const-oid",
+      "version": "0.10.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "Apache-2.0"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/const-oid-0.10.3/LICENSE-APACHE",
+          "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+          "source_kind": "crate",
+          "crate_member": "const-oid-0.10.3/LICENSE-APACHE"
+        },
+        {
+          "file": "app/tauri/third-party-licenses/selected/const-oid-0.10.3/LICENSE-MIT",
+          "text_sha256": "73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa",
+          "source_kind": "crate",
+          "crate_member": "const-oid-0.10.3/LICENSE-MIT"
+        }
+      ]
+    },
+    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#cookie@0.18.3",
       "name": "cookie",
       "version": "0.18.3",
@@ -1782,11 +1838,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#cpal@0.17.3",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#cpal@0.18.2",
       "name": "cpal",
-      "version": "0.17.3",
+      "version": "0.18.2",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "d8942da362c0f0d895d7cac616263f2f9424edc5687364dfd1d25ef7eba506d7",
+      "lock_checksum": "6f02e8d0327b42d3e2e4ab2119af397344eb9fc54a34bf0ddeaa1277af8681f1",
       "profiles": [
         "x86_64-unknown-linux-gnu/tauri-sounds"
       ],
@@ -1795,10 +1851,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/cpal-0.17.3/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/cpal-0.18.2/LICENSE",
           "text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
           "source_kind": "crate",
-          "crate_member": "cpal-0.17.3/LICENSE"
+          "crate_member": "cpal-0.18.2/LICENSE"
         }
       ]
     },
@@ -2027,6 +2083,34 @@
       ]
     },
     {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#crypto-common@0.2.2",
+      "name": "crypto-common",
+      "version": "0.2.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "MIT"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/crypto-common-0.2.2/LICENSE-APACHE",
+          "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+          "source_kind": "crate",
+          "crate_member": "crypto-common-0.2.2/LICENSE-APACHE"
+        },
+        {
+          "file": "app/tauri/third-party-licenses/selected/crypto-common-0.2.2/LICENSE-MIT",
+          "text_sha256": "d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963",
+          "source_kind": "crate",
+          "crate_member": "crypto-common-0.2.2/LICENSE-MIT"
+        }
+      ]
+    },
+    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#cssparser@0.37.0",
       "name": "cssparser",
       "version": "0.37.0",
@@ -2245,6 +2329,34 @@
           "text_sha256": "9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba",
           "source_kind": "crate",
           "crate_member": "digest-0.10.7/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#digest@0.11.3",
+      "name": "digest",
+      "version": "0.11.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "MIT"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/digest-0.11.3/LICENSE-APACHE",
+          "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+          "source_kind": "crate",
+          "crate_member": "digest-0.11.3/LICENSE-APACHE"
+        },
+        {
+          "file": "app/tauri/third-party-licenses/selected/digest-0.11.3/LICENSE-MIT",
+          "text_sha256": "af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad",
+          "source_kind": "crate",
+          "crate_member": "digest-0.11.3/LICENSE-MIT"
         }
       ]
     },
@@ -4300,6 +4412,34 @@
       ]
     },
     {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#hybrid-array@0.4.15",
+      "name": "hybrid-array",
+      "version": "0.4.15",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "MIT"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/hybrid-array-0.4.15/LICENSE-APACHE",
+          "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+          "source_kind": "crate",
+          "crate_member": "hybrid-array-0.4.15/LICENSE-APACHE"
+        },
+        {
+          "file": "app/tauri/third-party-licenses/selected/hybrid-array-0.4.15/LICENSE-MIT",
+          "text_sha256": "70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9",
+          "source_kind": "crate",
+          "crate_member": "hybrid-array-0.4.15/LICENSE-MIT"
+        }
+      ]
+    },
+    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#hyper-rustls@0.27.10",
       "name": "hyper-rustls",
       "version": "0.27.10",
@@ -6344,28 +6484,6 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#opentelemetry@0.21.0",
-      "name": "opentelemetry",
-      "version": "0.21.0",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "1e32339a5dc40459130b3bd269e9892439f55b33e772d2a9d402a789baaf4e8a",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "Apache-2.0"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/opentelemetry-0.21.0/LICENSE",
-          "text_sha256": "208a3f5bae3355bd4f3f45626d1ea4518b253d618ee2896983436075c4375098",
-          "source_kind": "crate",
-          "crate_member": "opentelemetry-0.21.0/LICENSE"
-        }
-      ]
-    },
-    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#opentelemetry@0.33.1",
       "name": "opentelemetry",
       "version": "0.33.1",
@@ -6390,11 +6508,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#opentelemetry_sdk@0.21.2",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#opentelemetry_sdk@0.33.1",
       "name": "opentelemetry_sdk",
-      "version": "0.21.2",
+      "version": "0.33.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "2f16aec8a98a457a52664d69e0091bac3a0abd18ead9b641cb00202ba4e0efe4",
+      "lock_checksum": "372a912db2974d1990207006fd0e3aa0ef3fd4ad3be43c65cfaadf2206866061",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -6404,10 +6522,12 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/opentelemetry_sdk-0.21.2/LICENSE",
-          "text_sha256": "208a3f5bae3355bd4f3f45626d1ea4518b253d618ee2896983436075c4375098",
-          "source_kind": "crate",
-          "crate_member": "opentelemetry_sdk-0.21.2/LICENSE"
+          "file": "app/tauri/third-party-licenses/selected/opentelemetry_sdk-0.33.1/LICENSE",
+          "text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source_kind": "vcs-root",
+          "vcs_repo": "open-telemetry/opentelemetry-rust",
+          "vcs_commit": "372ebbc74d4dba71bb9820732f57f7316b4e7a1e",
+          "vcs_license_path": "LICENSE"
         }
       ]
     },
@@ -6429,28 +6549,6 @@
           "file": "app/tauri/third-party-licenses/option-ext-0.2.0/LICENSE.txt",
           "text_sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
           "source_kind": "verified-exception"
-        }
-      ]
-    },
-    {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#ordered-float@4.6.0",
-      "name": "ordered-float",
-      "version": "4.6.0",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "7bb71e1b3fa6ca1c61f383464aaf2bb0e2f8e772a1f01d486832464de363b951",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/ordered-float-4.6.0/LICENSE-MIT",
-          "text_sha256": "f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4",
-          "source_kind": "crate",
-          "crate_member": "ordered-float-4.6.0/LICENSE-MIT"
         }
       ]
     },
@@ -7191,40 +7289,6 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rand@0.8.8",
-      "name": "rand",
-      "version": "0.8.8",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand-0.8.8/COPYRIGHT",
-          "text_sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5",
-          "source_kind": "crate",
-          "crate_member": "rand-0.8.8/COPYRIGHT"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand-0.8.8/LICENSE-APACHE",
-          "text_sha256": "35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab",
-          "source_kind": "crate",
-          "crate_member": "rand-0.8.8/LICENSE-APACHE"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand-0.8.8/LICENSE-MIT",
-          "text_sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b",
-          "source_kind": "crate",
-          "crate_member": "rand-0.8.8/LICENSE-MIT"
-        }
-      ]
-    },
-    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#rand@0.9.5",
       "name": "rand",
       "version": "0.9.5",
@@ -7255,40 +7319,6 @@
           "text_sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b",
           "source_kind": "crate",
           "crate_member": "rand-0.9.5/LICENSE-MIT"
-        }
-      ]
-    },
-    {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rand_chacha@0.3.1",
-      "name": "rand_chacha",
-      "version": "0.3.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand_chacha-0.3.1/COPYRIGHT",
-          "text_sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5",
-          "source_kind": "crate",
-          "crate_member": "rand_chacha-0.3.1/COPYRIGHT"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand_chacha-0.3.1/LICENSE-APACHE",
-          "text_sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf",
-          "source_kind": "crate",
-          "crate_member": "rand_chacha-0.3.1/LICENSE-APACHE"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand_chacha-0.3.1/LICENSE-MIT",
-          "text_sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b",
-          "source_kind": "crate",
-          "crate_member": "rand_chacha-0.3.1/LICENSE-MIT"
         }
       ]
     },
@@ -7357,40 +7387,6 @@
           "text_sha256": "8b6e9feec03e7c9a5facb26855cecd31662bf989b636bcfe79521bdf8ac863f0",
           "source_kind": "crate",
           "crate_member": "rand_core-0.10.1/LICENSE-MIT"
-        }
-      ]
-    },
-    {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rand_core@0.6.4",
-      "name": "rand_core",
-      "version": "0.6.4",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand_core-0.6.4/COPYRIGHT",
-          "text_sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5",
-          "source_kind": "crate",
-          "crate_member": "rand_core-0.6.4/COPYRIGHT"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand_core-0.6.4/LICENSE-APACHE",
-          "text_sha256": "6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51",
-          "source_kind": "crate",
-          "crate_member": "rand_core-0.6.4/LICENSE-APACHE"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/rand_core-0.6.4/LICENSE-MIT",
-          "text_sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b",
-          "source_kind": "crate",
-          "crate_member": "rand_core-0.6.4/LICENSE-MIT"
         }
       ]
     },
@@ -7713,11 +7709,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rig-core@0.46.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rig-core@0.47.2",
       "name": "rig-core",
-      "version": "0.46.0",
+      "version": "0.47.2",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "c46316e31b3e80a050ad35790f1b612b4dfdb46982293cc78641caf4271f1b05",
+      "lock_checksum": "434e14d890ae867be160e9fcd1452f888f27c730df43594af13f825c1eda86e9",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -7727,19 +7723,19 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/rig-core-0.46.0/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/rig-core-0.47.2/LICENSE",
           "text_sha256": "42cf0f78132fe1de338cbff947bf5b9f7d2d8a377cb827c9df9e90b4b9499ef7",
           "source_kind": "crate",
-          "crate_member": "rig-core-0.46.0/LICENSE"
+          "crate_member": "rig-core-0.47.2/LICENSE"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rig-http@0.46.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rig-http@0.47.2",
       "name": "rig-http",
-      "version": "0.46.0",
+      "version": "0.47.2",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "ac927db714f03f383330e16ef360d4ab288fdf42eecab6156982fab90786d5bd",
+      "lock_checksum": "9d10b99f1b145617c76292507290ac44dd719c41dae0b0fe765157da5c07ec58",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -7749,11 +7745,11 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/rig-http-0.46.0/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/rig-http-0.47.2/LICENSE",
           "text_sha256": "42cf0f78132fe1de338cbff947bf5b9f7d2d8a377cb827c9df9e90b4b9499ef7",
           "source_kind": "vcs-root",
           "vcs_repo": "0xPlaygrounds/rig",
-          "vcs_commit": "6e039cd24994bc1e7d963af6f6278df73a81b130",
+          "vcs_commit": "681638ff4d5d9dc84b115568947da9396a055a5c",
           "vcs_license_path": "LICENSE"
         }
       ]
@@ -7838,11 +7834,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rodio@0.22.2",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rodio@0.23.0",
       "name": "rodio",
-      "version": "0.22.2",
+      "version": "0.23.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "d0a536bb79db59098ef71a4dd4246c02eb87b316deceb1b68e0cde7167ec01eb",
+      "lock_checksum": "36e3ee0a5ca418bac59a15d5506e498ab138359edbb67257a6b8a3b93d411f39",
       "profiles": [
         "x86_64-unknown-linux-gnu/tauri-sounds"
       ],
@@ -7851,25 +7847,25 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/rodio-0.22.2/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/rodio-0.23.0/LICENSE-APACHE",
           "text_sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
           "source_kind": "crate",
-          "crate_member": "rodio-0.22.2/LICENSE-APACHE"
+          "crate_member": "rodio-0.23.0/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/rodio-0.22.2/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/rodio-0.23.0/LICENSE-MIT",
           "text_sha256": "30d4779716921b979d54c84ffb986efe66f5aa518a9fa57e3c4e612f880e3cc5",
           "source_kind": "crate",
-          "crate_member": "rodio-0.22.2/LICENSE-MIT"
+          "crate_member": "rodio-0.23.0/LICENSE-MIT"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rusqlite@0.42.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rusqlite@0.43.0",
       "name": "rusqlite",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "a4edff0039f148731aee2fd80f76dbfeb12d204ab3d1c544838d34e02151049b",
+      "lock_checksum": "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -7879,10 +7875,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/rusqlite-0.42.0/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/rusqlite-0.43.0/LICENSE",
           "text_sha256": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f",
           "source_kind": "crate",
-          "crate_member": "rusqlite-0.42.0/LICENSE"
+          "crate_member": "rusqlite-0.43.0/LICENSE"
         }
       ]
     },
@@ -8073,11 +8069,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustls@0.23.46",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustls@0.23.49",
       "name": "rustls",
-      "version": "0.23.46",
+      "version": "0.23.49",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf",
+      "lock_checksum": "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -8087,22 +8083,22 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/rustls-0.23.46/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/rustls-0.23.49/LICENSE-APACHE",
           "text_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
           "source_kind": "crate",
-          "crate_member": "rustls-0.23.46/LICENSE-APACHE"
+          "crate_member": "rustls-0.23.49/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/rustls-0.23.46/LICENSE-ISC",
+          "file": "app/tauri/third-party-licenses/selected/rustls-0.23.49/LICENSE-ISC",
           "text_sha256": "7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4",
           "source_kind": "crate",
-          "crate_member": "rustls-0.23.46/LICENSE-ISC"
+          "crate_member": "rustls-0.23.49/LICENSE-ISC"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/rustls-0.23.46/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/rustls-0.23.49/LICENSE-MIT",
           "text_sha256": "709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c",
           "source_kind": "crate",
-          "crate_member": "rustls-0.23.46/LICENSE-MIT"
+          "crate_member": "rustls-0.23.49/LICENSE-MIT"
         }
       ]
     },
@@ -8346,11 +8342,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.230",
       "name": "serde",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "lock_checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -8360,25 +8356,25 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/serde-1.0.229/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/serde-1.0.230/LICENSE-APACHE",
           "text_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_kind": "crate",
-          "crate_member": "serde-1.0.229/LICENSE-APACHE"
+          "crate_member": "serde-1.0.230/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/serde-1.0.229/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/serde-1.0.230/LICENSE-MIT",
           "text_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_kind": "crate",
-          "crate_member": "serde-1.0.229/LICENSE-MIT"
+          "crate_member": "serde-1.0.230/LICENSE-MIT"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.230",
       "name": "serde_core",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "lock_checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -8388,25 +8384,25 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/serde_core-1.0.229/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/serde_core-1.0.230/LICENSE-APACHE",
           "text_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_kind": "crate",
-          "crate_member": "serde_core-1.0.229/LICENSE-APACHE"
+          "crate_member": "serde_core-1.0.230/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/serde_core-1.0.229/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/serde_core-1.0.230/LICENSE-MIT",
           "text_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_kind": "crate",
-          "crate_member": "serde_core-1.0.229/LICENSE-MIT"
+          "crate_member": "serde_core-1.0.230/LICENSE-MIT"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157",
       "name": "serde_json",
-      "version": "1.0.154",
+      "version": "1.0.157",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "lock_checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -8416,16 +8412,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/serde_json-1.0.154/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/serde_json-1.0.157/LICENSE-APACHE",
           "text_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_kind": "crate",
-          "crate_member": "serde_json-1.0.154/LICENSE-APACHE"
+          "crate_member": "serde_json-1.0.157/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/serde_json-1.0.154/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/serde_json-1.0.157/LICENSE-MIT",
           "text_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_kind": "crate",
-          "crate_member": "serde_json-1.0.154/LICENSE-MIT"
+          "crate_member": "serde_json-1.0.157/LICENSE-MIT"
         }
       ]
     },
@@ -8727,6 +8723,34 @@
           "text_sha256": "b4eb00df6e2a4d22518fcaa6a2b4646f249b3a3c9814509b22bd2091f1392ff1",
           "source_kind": "crate",
           "crate_member": "sha2-0.10.9/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.11.1",
+      "name": "sha2",
+      "version": "0.11.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "MIT"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/sha2-0.11.1/LICENSE-APACHE",
+          "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+          "source_kind": "crate",
+          "crate_member": "sha2-0.11.1/LICENSE-APACHE"
+        },
+        {
+          "file": "app/tauri/third-party-licenses/selected/sha2-0.11.1/LICENSE-MIT",
+          "text_sha256": "831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25",
+          "source_kind": "crate",
+          "crate_member": "sha2-0.11.1/LICENSE-MIT"
         }
       ]
     },
@@ -9359,11 +9383,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tachyonfx@0.25.2",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tachyonfx@0.25.3",
       "name": "tachyonfx",
-      "version": "0.25.2",
+      "version": "0.25.3",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "7e74555389c0a1c1c20e302994dc6eb478ab8754472b944b79a6558d44f33be3",
+      "lock_checksum": "273909055794ad68089f308ea384c86b788b500e4a314668dc230ac366d5115b",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -9373,10 +9397,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/tachyonfx-0.25.2/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/tachyonfx-0.25.3/LICENSE",
           "text_sha256": "01e7cbd34ac04ab7ccc5d9b865f19752797b3b04d9c9fef2a577ca346fcfa70a",
           "source_kind": "crate",
-          "crate_member": "tachyonfx-0.25.2/LICENSE"
+          "crate_member": "tachyonfx-0.25.3/LICENSE"
         }
       ]
     },
@@ -9767,11 +9791,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tokio-rusqlite@0.9.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tokio-rusqlite@0.10.0",
       "name": "tokio-rusqlite",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "cef2b2b09428079c22bf68cb48170c80b4f8c9c3ae1879aabfc22a94b5eaf2a1",
+      "lock_checksum": "bf2a5f12f89def36f15f2ed88aae9101320b9476766b02a63b3349e05b49e33a",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -9781,10 +9805,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/tokio-rusqlite-0.9.0/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/tokio-rusqlite-0.10.0/LICENSE",
           "text_sha256": "3970ecb00e1ebaa4eeec6819aad0a572a0436b29077e8fade4853143fa776b30",
           "source_kind": "crate",
-          "crate_member": "tokio-rusqlite-0.9.0/LICENSE"
+          "crate_member": "tokio-rusqlite-0.10.0/LICENSE"
         }
       ]
     },
@@ -9905,34 +9929,6 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml@0.9.12+spec-1.1.0",
-      "name": "toml",
-      "version": "0.9.12+spec-1.1.0",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "cf92845e79fc2e2def6a5d828f0801e29a2f8acc037becc5ab08595c7d5e9863",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/toml-0.9.12_spec-1.1.0/LICENSE-APACHE",
-          "text_sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
-          "source_kind": "crate",
-          "crate_member": "toml-0.9.12+spec-1.1.0/LICENSE-APACHE"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/toml-0.9.12_spec-1.1.0/LICENSE-MIT",
-          "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
-          "source_kind": "crate",
-          "crate_member": "toml-0.9.12+spec-1.1.0/LICENSE-MIT"
-        }
-      ]
-    },
-    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml@1.2.2+spec-1.1.0",
       "name": "toml",
       "version": "1.2.2+spec-1.1.0",
@@ -9957,34 +9953,6 @@
           "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
           "source_kind": "crate",
           "crate_member": "toml-1.2.2+spec-1.1.0/LICENSE-MIT"
-        }
-      ]
-    },
-    {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml_datetime@0.7.5+spec-1.1.0",
-      "name": "toml_datetime",
-      "version": "0.7.5+spec-1.1.0",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "92e1cfed4a3038bc5a127e35a2d360f145e1f4b971b551a2ba5fd7aedf7e1347",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/toml_datetime-0.7.5_spec-1.1.0/LICENSE-APACHE",
-          "text_sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
-          "source_kind": "crate",
-          "crate_member": "toml_datetime-0.7.5+spec-1.1.0/LICENSE-APACHE"
-        },
-        {
-          "file": "app/tauri/third-party-licenses/selected/toml_datetime-0.7.5_spec-1.1.0/LICENSE-MIT",
-          "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
-          "source_kind": "crate",
-          "crate_member": "toml_datetime-0.7.5+spec-1.1.0/LICENSE-MIT"
         }
       ]
     },
@@ -11084,28 +11052,6 @@
           "text_sha256": "e271993808fec50ab29350b39539cdec611a9103f827e0aa26d61da70e2d33f8",
           "source_kind": "crate",
           "crate_member": "webpki-roots-1.0.12/LICENSE"
-        }
-      ]
-    },
-    {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#winnow@0.7.15",
-      "name": "winnow",
-      "version": "0.7.15",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945",
-      "profiles": [
-        "x86_64-unknown-linux-gnu/default",
-        "x86_64-unknown-linux-gnu/tauri-sounds"
-      ],
-      "selected_license_ids": [
-        "MIT"
-      ],
-      "texts": [
-        {
-          "file": "app/tauri/third-party-licenses/selected/winnow-0.7.15/LICENSE-MIT",
-          "text_sha256": "cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d",
-          "source_kind": "crate",
-          "crate_member": "winnow-0.7.15/LICENSE-MIT"
         }
       ]
     },
