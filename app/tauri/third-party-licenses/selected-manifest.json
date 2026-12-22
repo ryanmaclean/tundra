@@ -5718,6 +5718,28 @@
       ]
     },
     {
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#lru@0.19.2",
+      "name": "lru",
+      "version": "0.19.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "lock_checksum": "d4e2a1b977b42ee8b53a2a4adbd1183431c493f1d1960b7ccd893e2f0b9407ba",
+      "profiles": [
+        "x86_64-unknown-linux-gnu/default",
+        "x86_64-unknown-linux-gnu/tauri-sounds"
+      ],
+      "selected_license_ids": [
+        "MIT"
+      ],
+      "texts": [
+        {
+          "file": "app/tauri/third-party-licenses/selected/lru-0.19.2/LICENSE",
+          "text_sha256": "061dc50af2cd9340703daf61978af3200cf681b12ea67a323c33ba109a23a45e",
+          "source_kind": "crate",
+          "crate_member": "lru-0.19.2/LICENSE"
+        }
+      ]
+    },
+    {
       "package_id": "registry+https://github.com/rust-lang/crates.io-index#markup5ever@0.39.0",
       "name": "markup5ever",
       "version": "0.39.0",
