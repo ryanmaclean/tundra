@@ -69,7 +69,10 @@ async fn list_issues_inner(
 
     if let Some(since) = since {
         handler = handler
-            .since(std::time::SystemTime::from(since))
+            .since(
+                jiff::Timestamp::try_from(std::time::SystemTime::from(since))
+                    .unwrap_or(jiff::Timestamp::UNIX_EPOCH),
+            )
             .sort(octocrab::params::issues::Sort::Updated);
     }
 
