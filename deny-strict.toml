@@ -66,8 +66,9 @@ crate = "foldhash@0.2.0"
 allow = ["Zlib"]
 
 [[licenses.exceptions]]
-# Cargo.lock checksum: c533b4c39709f9ba5005d8002048266593c1cfaf3c5f0739d5b8ab0c6c504009
-crate = "notify@7.0.0"
+# Owner approval 2026-12-21: notify 9.x (CC0-1.0) for this crate only; not a general CC0 allowance.
+# Cargo.lock checksum: e881f5cf1b314c98756a76a7e169f7108228ab74654c749b1c7bcf9127ce257f
+crate = "notify@9.0.1"
 allow = ["CC0-1.0"]
 
 [[licenses.exceptions]]
