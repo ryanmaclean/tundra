@@ -234,8 +234,8 @@ impl WorktreeManager {
         let worktrees_prefix = format!("{}/.worktrees/", project_canon.display());
 
         let mut results = Vec::new();
-        // git2 0.21: StringArray yields Result<Option<&str>>; skip non-UTF-8 names.
-        for name in names.iter().flatten().flatten() {
+        // git2 0.22: StringArray yields the UTF-8 names; entries that are not valid UTF-8 are skipped.
+        for name in names.iter().flatten() {
             let wt = match repo.find_worktree(name) {
                 Ok(w) => w,
                 Err(_) => continue,
