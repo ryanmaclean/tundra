@@ -8749,11 +8749,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.11.1",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.11.3",
       "name": "sha2",
-      "version": "0.11.1",
+      "version": "0.11.3",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19",
+      "lock_checksum": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -8763,16 +8763,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/sha2-0.11.1/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/sha2-0.11.3/LICENSE-APACHE",
           "text_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
           "source_kind": "crate",
-          "crate_member": "sha2-0.11.1/LICENSE-APACHE"
+          "crate_member": "sha2-0.11.3/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/sha2-0.11.1/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/sha2-0.11.3/LICENSE-MIT",
           "text_sha256": "831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25",
           "source_kind": "crate",
-          "crate_member": "sha2-0.11.1/LICENSE-MIT"
+          "crate_member": "sha2-0.11.3/LICENSE-MIT"
         }
       ]
     },
@@ -9929,11 +9929,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tokio@1.54.1",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tokio@1.54.2",
       "name": "tokio",
-      "version": "1.54.1",
+      "version": "1.54.2",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3",
+      "lock_checksum": "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -9943,19 +9943,19 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/tokio-1.54.1/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/tokio-1.54.2/LICENSE",
           "text_sha256": "253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552",
           "source_kind": "crate",
-          "crate_member": "tokio-1.54.1/LICENSE"
+          "crate_member": "tokio-1.54.2/LICENSE"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml@1.2.2+spec-1.1.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml@1.2.3+spec-1.1.0",
       "name": "toml",
-      "version": "1.2.2+spec-1.1.0",
+      "version": "1.2.3+spec-1.1.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "5426cb1b964690d913f6c5c1a1ae0b42f428ec506bb4d452876d7a209c9bca3b",
+      "lock_checksum": "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -9965,16 +9965,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/toml-1.2.2_spec-1.1.0/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/toml-1.2.3_spec-1.1.0/LICENSE-APACHE",
           "text_sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe",
           "source_kind": "crate",
-          "crate_member": "toml-1.2.2+spec-1.1.0/LICENSE-APACHE"
+          "crate_member": "toml-1.2.3+spec-1.1.0/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/toml-1.2.2_spec-1.1.0/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/toml-1.2.3_spec-1.1.0/LICENSE-MIT",
           "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
           "source_kind": "crate",
-          "crate_member": "toml-1.2.2+spec-1.1.0/LICENSE-MIT"
+          "crate_member": "toml-1.2.3+spec-1.1.0/LICENSE-MIT"
         }
       ]
     },
@@ -10007,11 +10007,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml_parser@1.1.6+spec-1.1.0",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#toml_parser@1.1.7+spec-1.1.0",
       "name": "toml_parser",
-      "version": "1.1.6+spec-1.1.0",
+      "version": "1.1.7+spec-1.1.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31",
+      "lock_checksum": "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -10021,16 +10021,16 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/toml_parser-1.1.6_spec-1.1.0/LICENSE-APACHE",
+          "file": "app/tauri/third-party-licenses/selected/toml_parser-1.1.7_spec-1.1.0/LICENSE-APACHE",
           "text_sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe",
           "source_kind": "crate",
-          "crate_member": "toml_parser-1.1.6+spec-1.1.0/LICENSE-APACHE"
+          "crate_member": "toml_parser-1.1.7+spec-1.1.0/LICENSE-APACHE"
         },
         {
-          "file": "app/tauri/third-party-licenses/selected/toml_parser-1.1.6_spec-1.1.0/LICENSE-MIT",
+          "file": "app/tauri/third-party-licenses/selected/toml_parser-1.1.7_spec-1.1.0/LICENSE-MIT",
           "text_sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
           "source_kind": "crate",
-          "crate_member": "toml_parser-1.1.6+spec-1.1.0/LICENSE-MIT"
+          "crate_member": "toml_parser-1.1.7+spec-1.1.0/LICENSE-MIT"
         }
       ]
     },
@@ -10283,11 +10283,11 @@
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing-subscriber@0.3.23",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing-subscriber@0.3.24",
       "name": "tracing-subscriber",
-      "version": "0.3.23",
+      "version": "0.3.24",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319",
+      "lock_checksum": "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -10297,19 +10297,19 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/tracing-subscriber-0.3.23/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/tracing-subscriber-0.3.24/LICENSE",
           "text_sha256": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1",
           "source_kind": "crate",
-          "crate_member": "tracing-subscriber-0.3.23/LICENSE"
+          "crate_member": "tracing-subscriber-0.3.24/LICENSE"
         }
       ]
     },
     {
-      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing@0.1.44",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing@0.1.45",
       "name": "tracing",
-      "version": "0.1.44",
+      "version": "0.1.45",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "lock_checksum": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100",
+      "lock_checksum": "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77",
       "profiles": [
         "x86_64-unknown-linux-gnu/default",
         "x86_64-unknown-linux-gnu/tauri-sounds"
@@ -10319,10 +10319,10 @@
       ],
       "texts": [
         {
-          "file": "app/tauri/third-party-licenses/selected/tracing-0.1.44/LICENSE",
+          "file": "app/tauri/third-party-licenses/selected/tracing-0.1.45/LICENSE",
           "text_sha256": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1",
           "source_kind": "crate",
-          "crate_member": "tracing-0.1.44/LICENSE"
+          "crate_member": "tracing-0.1.45/LICENSE"
         }
       ]
     },
