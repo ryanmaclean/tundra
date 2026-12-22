@@ -226,11 +226,7 @@ impl Git2ReadOps {
         let mut result = Vec::new();
         for branch in branches {
             let (branch, branch_type) = branch.map_err(RepoError::from)?;
-            let name = branch
-                .name()
-                .map_err(RepoError::from)?
-                .unwrap_or("")
-                .to_string();
+            let name = branch.name().map_err(RepoError::from)?.to_string();
 
             let is_head = branch.is_head();
             let is_remote = branch_type == git2::BranchType::Remote;
