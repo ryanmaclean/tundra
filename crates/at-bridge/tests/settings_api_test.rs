@@ -666,3 +666,101 @@ async fn profile_create_http_patch_persists_append_without_replacing_other_setti
     );
     server.finish().await;
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn concurrent_http_edits_preserve_every_acknowledged_field() {
+    let (base, state) = start_test_server().await;
+    let client = reqwest::Client::new();
+    let url = format!("{base}/api/settings");
+    for round in 0..8 {
+        let project = format!("concurrent-project-{round}");
+        let theme = format!("concurrent-theme-{round}");
+        let project_request = client
+            .patch(&url)
+            .json(&json!({"general": {"project_name": project}}))
+            .send();
+        let theme_request = client
+            .patch(&url)
+            .json(&json!({"display": {"theme": theme}}))
+            .send();
+        let (project_response, theme_response) = tokio::join!(project_request, theme_request);
+        assert_eq!(project_response.unwrap().status(), 200);
+        assert_eq!(theme_response.unwrap().status(), 200);
+        let reopened = SettingsManager::new(state.settings_manager.path())
+            .load()
+            .unwrap();
+        assert_eq!(reopened.general.project_name, project);
+        assert_eq!(reopened.display.theme, theme);
+
+        let enabled = round % 2 == 0;
+        let font = 18 + round % 2;
+        let patch_request = client
+            .patch(&url)
+            .json(&json!({"terminal": {"font_size": font}}))
+            .send();
+        let direct_mode_request = client
+            .post(format!("{base}/api/settings/direct-mode"))
+            .json(&json!({"enabled": enabled}))
+            .send();
+        let (patch_response, direct_mode_response) =
+            tokio::join!(patch_request, direct_mode_request);
+        assert_eq!(patch_response.unwrap().status(), 200);
+        assert_eq!(direct_mode_response.unwrap().status(), 200);
+        let reopened = SettingsManager::new(state.settings_manager.path())
+            .load()
+            .unwrap();
+        assert_eq!(reopened.general.project_name, project);
+        assert_eq!(reopened.display.theme, theme);
+        assert_eq!(reopened.terminal.font_size, font);
+        assert_eq!(reopened.agents.direct_mode, enabled);
+    }
+    std::fs::remove_dir_all(state.settings_manager.path().parent().unwrap()).unwrap();
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn settings_http_reports_busy_without_acknowledging_a_lost_edit() {
+    let (base, state) = start_test_server().await;
+    state.settings_manager.save(&Config::default()).unwrap();
+    let path = state.settings_manager.path();
+    let before = std::fs::read(path).unwrap();
+    let sidecar = path.parent().unwrap().join(".settings.toml.lock");
+    let held = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(sidecar)
+        .unwrap();
+    held.lock().unwrap();
+    let client = reqwest::Client::new();
+    let request = client
+        .patch(format!("{base}/api/settings"))
+        .json(&json!({"general": {"project_name": "after-busy"}}))
+        .send();
+    let started = std::time::Instant::now();
+    let heartbeat = async {
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(1),
+            "settings contention blocked the current-thread async executor"
+        );
+    };
+    let (response, ()) = tokio::join!(request, heartbeat);
+    assert_eq!(response.unwrap().status(), 503);
+    assert_eq!(std::fs::read(path).unwrap(), before);
+    drop(held);
+    let response = client
+        .patch(format!("{base}/api/settings"))
+        .json(&json!({"general": {"project_name": "after-busy"}}))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(response.status(), 200);
+    assert_eq!(
+        SettingsManager::new(path)
+            .load()
+            .unwrap()
+            .general
+            .project_name,
+        "after-busy"
+    );
+    std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
+}
