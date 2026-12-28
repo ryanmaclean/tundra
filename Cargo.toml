@@ -59,7 +59,7 @@ reqwest = { version = "0.13", default-features = false, features = ["json", "rus
 # `at_core::tls::install_default_crypto_provider()` first thing in main.
 rustls = { version = "0.23.27", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12", "logging"] }
 ahash = { version = "0.8", features = ["serde"] }
-mimalloc = "0.1"
+mimalloc = "3.7"
 notify = { version = "9", default-features = false, features = ["macos_fsevent"] }
 crossbeam-channel = "0.5"
 # Local repo reads only (status/diff/branches/revwalk/worktrees), with no remote
